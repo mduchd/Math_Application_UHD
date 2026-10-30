@@ -138,6 +138,12 @@ apps/api/src/
    - Kiểm tra nội dung không bị tràn ngang ngoài ý muốn, cắt mất, chồng lấp hoặc khó đọc; bố cục, ảnh, bảng, menu, modal, form và các trạng thái loading/error/empty phải thích ứng với không gian hiển thị. Vùng cuộn ngang có chủ đích phải rõ ràng và sử dụng được.
    - Trên mobile, kiểm tra thao tác cảm ứng, khoảng cách giữa các control, vùng chạm tối thiểu 44×44 CSS px cho các hành động chính, điều hướng, bàn phím và nội dung không bị che bởi thanh cố định, safe area hoặc bàn phím ảo khi phù hợp. Giữ nguyên khả năng sử dụng bằng bàn phím và công nghệ hỗ trợ.
    - Sửa các lỗi responsive phát sinh từ thay đổi trước khi hoàn thành. Trong báo cáo cuối, nêu các viewport và luồng đã kiểm tra; nếu không thể kiểm tra thực tế, nêu rõ lý do, phần chưa kiểm tra và rủi ro còn lại. Các thay đổi không ảnh hưởng UI không cần kiểm tra trực quan responsive.
+7. **Transition & Animation mượt mà**:
+   - Khi triển khai component mới hoặc phát hiện component hiện có thiếu transition/animation phù hợp, bổ sung chuyển động tinh tế cho các tương tác và thay đổi trạng thái có liên quan, như hover, focus, mở/đóng hoặc xuất hiện nội dung.
+   - Chuyển động phải nhất quán với giao diện, có mục đích, không gây xao nhãng hoặc trì hoãn thao tác. Ưu tiên các thuộc tính hiệu quả như `transform` và `opacity`; tái sử dụng quy ước chuyển động sẵn có của dự án.
+   - Tôn trọng `prefers-reduced-motion`: giảm hoặc loại bỏ chuyển động không thiết yếu, đồng thời giữ trạng thái, nội dung và chức năng đầy đủ. Kiểm tra tương tác bằng chuột, cảm ứng và bàn phím khi phù hợp.
+   - Tránh giật màn hình, nhấp nháy và dịch chuyển bố cục ngoài ý muốn khi tải dữ liệu, ảnh, font hoặc khi component thay đổi trạng thái: giữ chỗ với kích thước phù hợp, dùng skeleton hoặc trạng thái tải ổn định khi cần, và hạn chế các animation gây tính toán lại bố cục liên tục.
+   - Kiểm tra thực tế khi tải lần đầu, tải lại, dữ liệu đến chậm và tương tác liên quan; xử lý chuyển động không mượt hoặc thay đổi vị trí nội dung do phần code được sửa gây ra.
 
 ---
 
@@ -183,4 +189,5 @@ Trước khi hoàn thành bất kỳ tác vụ nào, AI Agent phải rà soát:
   - Văn phong thương mại thân thiện, tích cực, đúng ngữ pháp tiếng Việt chưa?
 - [ ] **Icon có chủ đích**: Mỗi icon có mang nghĩa hành động/trạng thái/dữ liệu cụ thể không? Đã bỏ icon trang trí chung chung, icon trong ô màu lặp lại và các icon “Sparkles/Star/Rocket/Zap” không gắn với nội dung thực tế chưa?
 - [ ] **Responsive & Mobile UI**: Với thay đổi ảnh hưởng UI, đã kiểm tra thực tế các viewport 320px, 375px, 768px, 1440px và các luồng liên quan; xử lý tràn, che khuất, thao tác cảm ứng và báo cáo kết quả hoặc giới hạn kiểm tra chưa?
+- [ ] **Transition & Animation**: Component mới hoặc component được phát hiện thiếu chuyển động đã có hiệu ứng phù hợp, mượt mà và hỗ trợ `prefers-reduced-motion` chưa? Đã kiểm tra và xử lý giật màn hình, nhấp nháy hoặc dịch chuyển bố cục ngoài ý muốn chưa?
 - [ ] **Khả năng Scale & Maintain**: Người khác có dễ dàng đọc hiểu, bảo trì và viết test cho module này không?

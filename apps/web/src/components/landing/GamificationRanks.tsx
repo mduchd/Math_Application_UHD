@@ -49,7 +49,7 @@ export const GamificationRanks: React.FC = () => {
             Chinh Phục Cấp Bậc &amp; Vinh Danh Bảng Vàng
           </h2>
           <p className="text-slate-600 text-sm sm:text-base font-bold">
-            Mỗi bài giải đúng là một bước tiến rực rỡ! Bé tích lũy sao để đổi phụ kiện độc quyền cho chú Cú Vàng của riêng mình.
+            Mỗi bài giải đúng là một bước tiến rực rỡ! Bé tích lũy sao để đổi phụ kiện độc quyền cho chú Cú Bi của riêng mình.
           </p>
         </div>
 

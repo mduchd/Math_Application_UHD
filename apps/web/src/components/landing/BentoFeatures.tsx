@@ -190,7 +190,7 @@ export const BentoFeatures: React.FC = () => {
                   Đấu Trường Trạng Nguyên &amp; Đổi Quà Linh Vật
                 </h3>
                 <p className="text-slate-600 text-sm sm:text-base font-bold leading-relaxed max-w-xl">
-                  Biến giờ học thành một chuyến phiêu lưu kỳ thú! Bé làm bài đúng để tích lũy sao, thăng cấp từ Mầm Non lên Trạng Nguyên Nhí và mở khóa trang phục cho chú Cú Vàng.
+                  Biến giờ học thành một chuyến phiêu lưu kỳ thú! Bé làm bài đúng để tích lũy sao, thăng cấp từ Mầm Non lên Trạng Nguyên Nhí và mở khóa trang phục cho chú Cú Bi.
                 </p>
               </div>
 

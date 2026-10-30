@@ -74,41 +74,8 @@ export const GoogleLoginButton: React.FC<GoogleLoginButtonProps> = ({
     }
   }, [onError, onSuccess, redirectPath, role, router, setUser]);
 
-  const handleFallbackGoogleLogin = async () => {
-    // Chế độ demo nhanh khi chưa kích hoạt client ID thực trên Cloud Console
-    setLoading(true);
-    try {
-      sound.playPop();
-
-      // Giả lập ID token JWT định dạng sub.payload.sig hợp lệ cho dev
-      const mockPayload = {
-        sub: `google_user_${Date.now()}`,
-        email: role === 'TEACHER' ? 'giaovien.google@gmail.com' : 'hocsinh.google@gmail.com',
-        name: role === 'TEACHER' ? 'Thầy Minh Tuấn (Google)' : 'Bé Bảo Nam (Google)',
-        picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces',
-      };
-      const fakeToken = `header.${btoa(unescape(encodeURIComponent(JSON.stringify(mockPayload))))}.signature`;
-
-      const authRes = await authenticateWithGoogle({
-        credential: fakeToken,
-        role,
-      });
-
-      setUser(authRes.user);
-      sound.playSuccess();
-
-      if (onSuccess) {
-        onSuccess();
-      } else {
-        const destination =
-          redirectPath || (authRes.user.role === 'TEACHER' ? '/classes' : '/classroom');
-        router.push(destination);
-      }
-    } catch (err: unknown) {
-      if (onError) onError(err instanceof Error ? err.message : 'Lỗi kết nối tài khoản Google');
-    } finally {
-      setLoading(false);
-    }
+  const handleFallbackGoogleLogin = () => {
+    onError?.('Đăng nhập Google chưa sẵn sàng. Bạn hãy thử lại sau nhé.');
   };
 
   useEffect(() => {
@@ -149,7 +116,7 @@ export const GoogleLoginButton: React.FC<GoogleLoginButtonProps> = ({
       type="button"
       onClick={handleButtonClick}
       disabled={loading}
-      className={`w-full flex items-center justify-center gap-3 py-3 px-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-sm transition-all shadow-xs active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed ${className}`}
+      className={`kid-button-secondary w-full py-3 ${className}`}
     >
       {/* Google SVG Icon */}
       <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">

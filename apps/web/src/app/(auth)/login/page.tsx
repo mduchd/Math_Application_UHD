@@ -3,11 +3,12 @@
 import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AuthContainer, AuthRole } from '@/features/auth';
+import { localRedirect } from '@/features/auth/utils/redirect';
 
 function LoginPageContent() {
   const searchParams = useSearchParams();
   const roleParam = searchParams.get('role');
-  const redirectPath = searchParams.get('redirect');
+  const redirectPath = localRedirect(searchParams.get('redirect'));
 
   const initialRole: AuthRole = roleParam === 'teacher' ? 'teacher' : 'student';
 

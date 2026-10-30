@@ -2,12 +2,14 @@
 
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
-import { Users, KeyRound, CheckCircle2, Clock, AlertCircle, School, Loader2 } from 'lucide-react';
+import { Users, KeyRound, CheckCircle2, Clock, AlertCircle, Loader2 } from 'lucide-react';
 import { TactileButton } from '@/components/kid/TactileButton';
 import { MotionDialog } from '@/components/motion/MotionDialog';
 import { sound } from '@/lib/sound';
 import { cardMotion, gentleSpring, listItemVariants, staggerContainerVariants } from '@/lib/motion';
 import { getMyStudentClasses, studentJoinClass } from '@/lib/api';
+import { useClassRealtime } from '@/features/classroom/hooks/useClassRealtime';
+import { useAppStore } from '@/stores/useAppStore';
 
 interface StudentClassItem {
   id: string;
@@ -18,6 +20,7 @@ interface StudentClassItem {
 }
 
 export default function StudentClassroomPage() {
+  const studentId = useAppStore((state) => state.currentUser?.id);
   const [classes, setClasses] = useState<StudentClassItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -47,7 +50,14 @@ export default function StudentClassroomPage() {
 
   useEffect(() => {
     fetchClasses();
+    const inviteCode = new URLSearchParams(window.location.search).get('code');
+    if (inviteCode) {
+      setInputCode(inviteCode.toUpperCase());
+      setShowJoinModal(true);
+    }
   }, []);
+
+  useClassRealtime(studentId ? [`student_${studentId}`] : [], 'approval_result', () => { void fetchClasses(); });
 
   const handleJoinSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -79,15 +89,12 @@ export default function StudentClassroomPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       {/* Tiêu đề & Nút Nhập mã vào lớp */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900/90 p-6 md:p-8 rounded-4xl border-2 border-kid-border dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 kid-surface p-6 md:p-8">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 rounded-full text-xs font-black border border-emerald-300 dark:border-emerald-800">
-            <School className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> Không Gian Lớp Học
-          </div>
           <h1 className="font-display text-2xl md:text-3xl font-black text-slate-800 dark:text-white">
             Lớp Học Của Bé 🏫
           </h1>
-          <p className="text-slate-600 dark:text-slate-300 text-xs md:text-sm font-semibold">
+          <p className="text-slate-800 dark:text-slate-200 text-sm font-semibold">
             Nơi kết nối với Thầy Cô, bạn bè cùng lớp và hoàn thành các bài tập hàng tuần.
           </p>
         </div>

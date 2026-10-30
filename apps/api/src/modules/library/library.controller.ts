@@ -8,7 +8,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { LibraryService } from './library.service';
-import { CreateLibraryItemDto } from '@kid-elearning/types';
+import { SaveLibraryItemDto } from './dto/save-library-item.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 
@@ -29,17 +29,23 @@ export class LibraryController {
 
   @UseGuards(JwtAuthGuard)
   @Get('user/:userId')
-  async getUserLibrary(@Param('userId') userId: string) {
-    return this.libraryService.getUserLibrary(userId);
+  async getUserLibrary(@Param('userId') userId: string, @CurrentUser('id') currentUserId: string) {
+    return this.libraryService.getVisibleUserLibrary(userId, currentUserId);
   }
 
   @UseGuards(JwtAuthGuard)
   @Post()
   async createItem(
     @CurrentUser('id') userId: string,
-    @Body() dto: CreateLibraryItemDto,
+    @Body() dto: SaveLibraryItemDto,
   ) {
     return this.libraryService.createItem(userId, dto);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch(':id')
+  async updateItem(@Param('id') itemId: string, @CurrentUser('id') userId: string, @Body() dto: SaveLibraryItemDto) {
+    return this.libraryService.updateItem(itemId, userId, dto);
   }
 
   @UseGuards(JwtAuthGuard)

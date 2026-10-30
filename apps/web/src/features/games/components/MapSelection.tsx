@@ -1,0 +1,6 @@
+import { gameMaps, GameMap, GameProgress } from '@kid-elearning/types';
+import { AdventureScene } from './AdventureScene';
+
+export function MapSelection({ progress, onSelect }: { progress: GameProgress[]; onSelect: (map: GameMap) => void }) {
+  return <div className="mx-auto max-w-5xl space-y-6"><div><h1 className="text-2xl font-black text-slate-900 dark:text-white md:text-3xl">Các vùng đất Toán lớp 4</h1><p className="mt-2 text-base font-semibold text-slate-800 dark:text-slate-100">Chọn một vùng đất và cùng Cú Bi vượt các cửa nhé.</p></div><div className="grid gap-4 md:grid-cols-2">{gameMaps.map((map) => { const done = progress.find((entry) => entry.mapId === map.id)?.completedGate ?? 0; return <article key={map.id} className="space-y-3 rounded-3xl border-2 border-slate-200 bg-white p-4"><AdventureScene mapId={map.id} steps={0}/><h2 className="text-xl font-black text-slate-900">{map.title}</h2><p className="text-sm font-semibold text-slate-800">{map.description}</p><div className="flex flex-wrap items-center justify-between gap-3"><span className="text-sm font-bold text-slate-800">Đã qua {done}/5 cửa</span><button className="min-h-11 rounded-xl bg-amber-400 px-5 py-2 text-sm font-extrabold text-amber-950" onClick={() => onSelect(map)}>Vào chơi</button></div></article>; })}</div></div>;
+}

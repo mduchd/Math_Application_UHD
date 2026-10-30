@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   transpilePackages: ['@kid-elearning/types'],
   reactStrictMode: true,
   webpack: (config, { dev }) => {

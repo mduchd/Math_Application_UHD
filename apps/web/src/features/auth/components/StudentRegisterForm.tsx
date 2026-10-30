@@ -10,7 +10,7 @@ import { GoogleLoginButton } from '@/components/auth/GoogleLoginButton';
 import { AUTH_MASCOTS } from '../types';
 import { InputField } from './InputField';
 
-export const StudentRegisterForm: React.FC = () => {
+export const StudentRegisterForm: React.FC<{ redirectPath?: string | null }> = ({ redirectPath }) => {
   const router = useRouter();
   const setUser = useAppStore((state) => state.setUser);
 
@@ -45,7 +45,7 @@ export const StudentRegisterForm: React.FC = () => {
       });
       setUser(res.user);
       sound.playSuccess();
-      router.push('/classroom');
+      router.push(redirectPath || '/classroom');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Không thể tạo tài khoản. Bé hãy thử lại nhé!');
     } finally {
@@ -152,7 +152,7 @@ export const StudentRegisterForm: React.FC = () => {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-2xl border-2 border-amber-500 bg-amber-400 px-6 py-3.5 text-sm font-black text-amber-950 shadow-tactile-yellow transition-all hover:bg-amber-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+        className="kid-button-primary w-full py-3.5 sm:text-base"
       >
         {loading ? 'Đang tạo tài khoản...' : 'Tạo tài khoản'}
       </button>
@@ -170,6 +170,7 @@ export const StudentRegisterForm: React.FC = () => {
       {/* Google Login */}
       <GoogleLoginButton
         role="STUDENT"
+        redirectPath={redirectPath || undefined}
         onError={(err) => setError(err)}
       />
 
@@ -178,7 +179,7 @@ export const StudentRegisterForm: React.FC = () => {
         <p className="text-sm font-bold text-slate-700">
           Đã có tài khoản?{' '}
           <Link
-            href="/login?role=student"
+            href={redirectPath ? `/login?role=student&redirect=${encodeURIComponent(redirectPath)}` : '/login?role=student'}
             className="text-amber-800 hover:text-amber-950 font-black underline underline-offset-2"
           >
             Đăng nhập

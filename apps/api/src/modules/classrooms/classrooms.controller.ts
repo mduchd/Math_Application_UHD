@@ -13,6 +13,7 @@ import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { TeacherStudentsService } from './teacher-students.service';
 
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('classrooms')
@@ -20,6 +21,7 @@ export class ClassroomsController {
   constructor(
     private readonly classroomsService: ClassroomsService,
     private readonly socketGateway: ClassRealtimeGateway,
+    private readonly teacherStudentsService: TeacherStudentsService,
   ) {}
 
   @Roles('TEACHER')
@@ -38,6 +40,12 @@ export class ClassroomsController {
   }
 
   @Roles('TEACHER')
+  @Get('teacher/students')
+  getStudents(@CurrentUser('id') teacherId: string) {
+    return this.teacherStudentsService.list(teacherId);
+  }
+
+  @Roles('TEACHER')
   @Get('teacher/analytics')
   async getTeacherAnalytics(@CurrentUser('id') teacherId: string) {
     return this.classroomsService.getTeacherAnalytics(teacherId);
@@ -50,11 +58,6 @@ export class ClassroomsController {
   }
 
   @Roles('TEACHER')
-  @Get('teacher/:teacherId')
-  async getTeacherClasses(@Param('teacherId') teacherId: string) {
-    return this.classroomsService.getTeacherClasses(teacherId);
-  }
-
   @Roles('TEACHER')
   @Get(':id/members')
   async getClassMembers(

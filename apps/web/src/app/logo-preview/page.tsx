@@ -268,7 +268,7 @@ export default function LogoPreviewPage() {
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-extrabold">
             <div className="p-3 rounded-xl bg-amber-400 text-amber-950 flex flex-col justify-between h-20 shadow-xs">
               <span>Vàng Mật Ong</span>
-              <span>#FFCA28</span>
+              <span>#B8DDF2</span>
             </div>
             <div className="p-3 rounded-xl bg-orange-500 text-white flex flex-col justify-between h-20 shadow-xs">
               <span>Cam Năng Động</span>

@@ -1,6 +1,6 @@
 # Kid Icon System v1 — Cú Vàng Tactile
 
-The app's first-party icon library. Every icon is a 24×24 SVG with rounded geometry, a brown `currentColor` outline, and a semantic gold surface using `--kid-icon-gold` (default `#FFCA28`). A small sky-blue detail is reserved for an interactive or learning-focused point of emphasis.
+The app's first-party icon library. Every icon is a 24×24 SVG with rounded geometry, a brown `currentColor` outline, and a semantic pastel blue surface using `--kid-icon-gold` (default `#B8DDF2`). A small sky-blue detail is reserved for an interactive or learning-focused point of emphasis.
 
 ## Categories
 

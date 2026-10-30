@@ -1,97 +1,55 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { m } from 'framer-motion';
-import { Sparkles, Target, Calendar, CheckCircle2, BookOpen, Gamepad2, ArrowRight, Star, Trophy, Compass } from 'lucide-react';
+import { Target, Calendar, CheckCircle2, BookOpen, Gamepad2, ArrowRight } from 'lucide-react';
 import { LevelBadge } from '@/components/student/LevelBadge';
 import { MascotOwl } from '@/components/kid/MascotOwl';
 import { TactileButton } from '@/components/kid/TactileButton';
-import { useAppStore } from '@/stores/useAppStore';
+import { useAssessmentHistory } from '@/features/assessment/hooks/useAssessmentHistory';
+import { AssessmentHistory } from '@/features/assessment/components/AssessmentHistory';
 import { sound } from '@/lib/sound';
 import { cardMotion, gentleSpring, listItemVariants, staggerContainerVariants } from '@/lib/motion';
 
 export default function AIPlanPage() {
-  const currentPlan = useAppStore((state) => state.currentPlan);
-  const currentSubmission = useAppStore((state) => state.currentSubmission);
-  const setPlan = useAppStore((state) => state.setPlan);
+  const { history, loading, error, reload } = useAssessmentHistory();
+  const latest = history.find((item) => item.learningPlan);
+  const currentPlan = latest?.learningPlan;
 
-  useEffect(() => {
-    if (currentPlan || typeof window === 'undefined') return;
-    const savedPlan = localStorage.getItem('kid_plan');
-    if (savedPlan) {
-      try {
-        setPlan(JSON.parse(savedPlan));
-      } catch {
-        localStorage.removeItem('kid_plan');
-      }
-    }
-  }, [currentPlan, setPlan]);
-
-  const defaultPlanData = {
-    level: 'APPLIED' as const,
-    score: 75,
-    summary:
-      'Bé có khả năng tính nhẩm nhanh và phản xạ tình huống rất tốt! Để chạm tay vào cúp Trạng Nguyên, chúng mình hãy cùng nhau luyện thêm các bài toán đố hai bước tính và ứng phó các tình huống nhé!',
-    strengths: ['Tính nhẩm siêu tốc, cộng trừ chính xác', 'Ghi nhớ kiến thức nhanh nhẹn'],
-    areasToImprove: ['Thử thách với bài toán giải bằng lời văn', 'Phản xạ ứng phó khi gặp người lạ'],
-    weeks: [
-      {
-        week: 1,
-        islandName: 'Đảo Thần Tốc',
-        islandIcon: '🏝️',
-        title: 'Tuần 1: Chinh phục bài toán hai phép tính',
-        focus: 'Toán đố & Tư duy logic',
-        status: 'CURRENT',
-        lessons: ['Bài 3: Tìm hai số khi biết tổng và hiệu', 'Bài 4: Bài toán nhiều hơn, ít hơn'],
-        games: ['Đảo Mây Cộng Số', 'Đại Dương Trừ Số'],
-        targetMinutes: '15 phút mỗi ngày',
-      },
-      {
-        week: 2,
-        islandName: 'Đảo Hiệp Sĩ',
-        islandIcon: '🛡️',
-        title: 'Tuần 2: Rèn luyện Kỹ năng sống & Tự lập',
-        focus: 'Kỹ năng an toàn & Ứng phó sự cố',
-        status: 'UPCOMING',
-        lessons: ['Kỹ năng 1: Lạc người thân thì làm gì?', 'Kỹ năng 2: Ứng xử thông minh nơi công cộng'],
-        games: ['Thám tử nhí siêu trí tuệ'],
-        targetMinutes: '20 phút mỗi ngày',
-      },
-      {
-        week: 3,
-        islandName: 'Đỉnh Trạng Nguyên',
-        islandIcon: '👑',
-        title: 'Tuần 3: Ôn tập nâng cao & Về đích',
-        focus: 'Thử thách Trạng Nguyên Vận dụng cao',
-        status: 'UPCOMING',
-        lessons: ['Bài 7: Tìm quy luật dãy số thần tốc'],
-        games: ['Đấu trường Tổng Kết'],
-        targetMinutes: '20 phút mỗi ngày',
-      },
-    ],
+  if (loading) return <p className="p-6 text-base font-bold text-slate-800" role="status">Đang tải kế hoạch của bạn...</p>;
+  if (error) return (
+    <div className="space-y-4 p-6" role="alert">
+      <p className="text-base font-bold text-slate-900">{error}</p>
+      <button onClick={() => void reload()} className="min-h-11 rounded-xl bg-amber-400 px-5 font-extrabold text-amber-950">Thử lại</button>
+    </div>
+  );
+  if (!currentPlan || !latest) return (
+    <div className="mx-auto max-w-4xl space-y-6 p-6">
+      <h1 className="text-2xl font-black text-slate-900 dark:text-white">Kế hoạch học tập của bạn</h1>
+      <p className="text-base font-semibold text-slate-800 dark:text-slate-100">Bạn chưa có kế hoạch. Hãy làm khảo sát để bắt đầu nhé!</p>
+      <Link href="/assessment" className="inline-flex min-h-11 items-center rounded-xl bg-amber-400 px-5 font-extrabold text-amber-950">Làm khảo sát</Link>
+      <AssessmentHistory history={history} />
+    </div>
+  );
+  const planData = {
+    level: currentPlan.level,
+    score: latest.score,
+    summary: currentPlan.summary,
+    strengths: currentPlan.strengths,
+    areasToImprove: currentPlan.areasToImprove,
+    weeks: currentPlan.weeklyMilestones.map((milestone, idx) => ({
+      week: milestone.week,
+      islandName: idx === 0 ? 'Đảo Thần Tốc' : idx === 1 ? 'Đảo Hiệp Sĩ' : 'Đỉnh Trạng Nguyên',
+      islandIcon: idx === 0 ? '🏝️' : idx === 1 ? '🛡️' : '👑',
+      title: milestone.title,
+      focus: milestone.focusArea,
+      status: idx === 0 ? 'CURRENT' : 'UPCOMING',
+      lessons: milestone.recommendedLessons,
+      games: milestone.recommendedGames,
+      targetMinutes: `${milestone.dailyPracticeMinutes} phút mỗi ngày`,
+    })),
   };
-
-  const planData = currentPlan
-    ? {
-        level: currentPlan.level,
-        score: currentSubmission?.score ?? 75,
-        summary: currentPlan.summary,
-        strengths: currentPlan.strengths,
-        areasToImprove: currentPlan.areasToImprove,
-        weeks: currentPlan.weeklyMilestones.map((milestone, idx) => ({
-          week: milestone.week,
-          islandName: idx === 0 ? 'Đảo Thần Tốc' : idx === 1 ? 'Đảo Hiệp Sĩ' : 'Đỉnh Trạng Nguyên',
-          islandIcon: idx === 0 ? '🏝️' : idx === 1 ? '🛡️' : '👑',
-          title: milestone.title,
-          focus: milestone.focusArea,
-          status: idx === 0 ? 'CURRENT' : 'UPCOMING',
-          lessons: milestone.recommendedLessons,
-          games: milestone.recommendedGames,
-          targetMinutes: `${milestone.dailyPracticeMinutes} phút mỗi ngày`,
-        })),
-      }
-    : defaultPlanData;
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-10">
@@ -104,10 +62,6 @@ export default function AIPlanPage() {
         />
 
         <div className="space-y-3 flex-1 text-center md:text-left">
-          <div className="inline-flex items-center gap-2 bg-amber-100 dark:bg-amber-950/60 px-3.5 py-1.5 rounded-full text-xs font-black text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
-            <Compass className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            Bản Đồ Thám Hiểm Tri Thức
-          </div>
           <h1 className="font-display text-2xl md:text-3xl font-black text-slate-800 dark:text-white">
             Bí Kíp Học Tập Cá Nhân Hóa Của Bé
           </h1>
@@ -120,6 +74,10 @@ export default function AIPlanPage() {
           </div>
         </div>
       </div>
+
+      {currentPlan.source === 'TEMPLATE' && <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Kế hoạch được tạo từ mẫu hỗ trợ khi AI chưa sẵn sàng.</p>}
+      {currentPlan.source === 'LEGACY' && <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Đây là kế hoạch được lưu từ phiên bản trước.</p>}
+      <AssessmentHistory history={history} />
 
       {/* ĐÁNH GIÁ NĂNG LỰC: BÙA CHÚ SIÊU NĂNG LỰC */}
       <div className="bg-white dark:bg-slate-900/90 rounded-4xl border-2 border-kid-border dark:border-slate-800 p-6 md:p-8 shadow-xs space-y-6">
@@ -167,6 +125,7 @@ export default function AIPlanPage() {
 
       {/* LỘ TRÌNH 3 ĐẢO THÁM HIỂM (ISLAND QUEST TRAIL) */}
       <div className="space-y-6">
+        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">Các chủ đề dưới đây là gợi ý học tập; một số bài hoặc trò chơi có thể chưa có trong thư viện.</p>
         <div className="flex items-center justify-between">
           <h2 className="font-display text-2xl font-black text-slate-800 dark:text-white flex items-center gap-2">
             <Calendar className="w-6 h-6 text-amber-500" /> Hành Trình 3 Hòn Đảo Nhiệm Vụ
@@ -245,7 +204,7 @@ export default function AIPlanPage() {
                             onClick={() => sound.playPop()}
                             className="text-xs font-black text-sky-600 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 shrink-0 ml-2"
                           >
-                            Học ngay →
+                            Xem danh sách →
                           </Link>
                         </div>
                       ))}
@@ -269,7 +228,7 @@ export default function AIPlanPage() {
                             onClick={() => sound.playPop()}
                             className="text-xs font-black text-pink-600 hover:text-pink-800 shrink-0 ml-2"
                           >
-                            Vào chơi →
+                            Xem danh sách →
                           </Link>
                         </div>
                       ))}

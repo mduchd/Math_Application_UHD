@@ -34,11 +34,11 @@ export const InputField: React.FC<InputFieldProps> = ({
         <input
           id={inputId}
           type={actualType}
-          className={`w-full px-4 py-3 sm:py-3.5 rounded-2xl border-2 transition-all duration-200 text-sm font-bold placeholder:text-slate-700 placeholder:font-semibold focus:outline-none ${
+          className={`kid-input sm:py-3.5 ${
             error
               ? 'border-rose-400 bg-rose-50/40 text-rose-900 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10'
-              : 'border-slate-200 bg-slate-50/80 text-slate-800 hover:border-amber-300 focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-400/20'
-          } ${isPassword ? 'pr-11' : ''} ${className}`}
+              : ''
+          } ${isPassword ? 'pr-16' : ''} ${className}`}
           {...props}
         />
 
@@ -46,7 +46,7 @@ export const InputField: React.FC<InputFieldProps> = ({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-2 flex size-11 items-center justify-center rounded-xl text-sm font-extrabold text-slate-700 transition-colors hover:bg-slate-200 hover:text-slate-900 focus:outline-none"
+            className="absolute right-2 flex size-11 items-center justify-center rounded-xl text-sm font-extrabold text-slate-700 transition-colors hover:bg-slate-200 hover:text-slate-900"
             title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
             aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
           >

@@ -93,13 +93,13 @@ export const TeacherLoginForm: React.FC<TeacherLoginFormProps> = ({ redirectPath
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-2xl border-2 border-amber-500 bg-amber-400 px-6 py-3.5 text-sm font-black text-amber-950 shadow-tactile-yellow transition-all hover:bg-amber-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+        className="kid-button-primary w-full py-3.5 sm:text-base"
       >
         {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
       </button>
 
       {/* Or Divider */}
-      <div className="relative my-4">
+      <div className="auth-divider relative my-4">
         <div className="absolute inset-0 flex items-center">
           <div className="w-full border-t border-slate-200" />
         </div>
@@ -116,7 +116,7 @@ export const TeacherLoginForm: React.FC<TeacherLoginFormProps> = ({ redirectPath
       />
 
       {/* Footer Switcher */}
-      <div className="text-center pt-2">
+      <div className="auth-form-footer pt-2 text-center">
         <p className="text-sm font-bold text-slate-700">
           Chưa có tài khoản?{' '}
           <Link

@@ -13,6 +13,7 @@ interface AppState {
   setUser: (user: User | null) => void;
   setSubmission: (submission: AssessmentSubmission | null) => void;
   setPlan: (plan: AILearningPlan | null) => void;
+  setStars: (stars: number) => void;
   addStars: (amount: number) => void;
   hydrate: () => void;
   logout: () => void;
@@ -46,7 +47,11 @@ export const useAppStore = create<AppState>((set) => ({
   },
 
   setUser: (user) => {
-    set({ currentUser: user });
+    set((state) =>
+      state.currentUser?.id === user?.id
+        ? { currentUser: user }
+        : { currentUser: user, currentSubmission: null, currentPlan: null },
+    );
     if (typeof window !== 'undefined') {
       if (user) {
         localStorage.setItem('kid_user', JSON.stringify(user));
@@ -70,6 +75,11 @@ export const useAppStore = create<AppState>((set) => ({
       if (plan) localStorage.setItem('kid_plan', JSON.stringify(plan));
       else localStorage.removeItem('kid_plan');
     }
+  },
+
+  setStars: (stars) => {
+    set({ stars });
+    if (typeof window !== 'undefined') localStorage.setItem('kid_stars', stars.toString());
   },
 
   addStars: (amount: number) => {

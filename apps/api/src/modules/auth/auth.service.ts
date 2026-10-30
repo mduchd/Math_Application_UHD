@@ -49,13 +49,13 @@ export class AuthService {
     let payload: { sub: string; email?: string; name?: string; picture?: string };
 
     const clientId = process.env.GOOGLE_CLIENT_ID;
+    if (!clientId || clientId === 'mock-google-client-id.apps.googleusercontent.com') {
+      throw new UnauthorizedException('Đăng nhập Google chưa được cấu hình.');
+    }
     try {
       const ticket = await this.googleClient.verifyIdToken({
         idToken: dto.credential,
-        audience:
-          clientId && clientId !== 'mock-google-client-id.apps.googleusercontent.com'
-            ? clientId
-            : undefined,
+        audience: clientId,
       });
       const ticketPayload = ticket.getPayload();
       if (!ticketPayload) {
@@ -63,32 +63,12 @@ export class AuthService {
       }
       payload = {
         sub: ticketPayload.sub,
-        email: ticketPayload.email,
+        email: ticketPayload.email_verified ? ticketPayload.email : undefined,
         name: ticketPayload.name,
         picture: ticketPayload.picture,
       };
     } catch {
-      // Fallback decode an toàn cho token môi trường dev/offline test
-      try {
-        const parts = dto.credential.split('.');
-        if (parts.length === 3) {
-          const decoded = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf8'));
-          if (decoded.sub) {
-            payload = {
-              sub: decoded.sub,
-              email: decoded.email,
-              name: decoded.name || 'Người dùng Google',
-              picture: decoded.picture,
-            };
-          } else {
-            throw new Error();
-          }
-        } else {
-          throw new Error();
-        }
-      } catch {
-        throw new UnauthorizedException('Xác thực tài khoản Google thất bại. Vui lòng thử lại.');
-      }
+      throw new UnauthorizedException('Xác thực tài khoản Google thất bại. Vui lòng thử lại.');
     }
 
     const email = payload.email?.toLowerCase();

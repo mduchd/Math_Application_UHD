@@ -2,7 +2,7 @@ import type { PropsWithChildren, SVGProps } from 'react';
 
 export type KidIconProps = SVGProps<SVGSVGElement>;
 
-export const KID_ICON_GOLD = 'var(--kid-icon-gold, #FFCA28)';
+export const KID_ICON_GOLD = 'var(--kid-icon-gold, #B8DDF2)';
 
 export const IconBase = ({ children, ...props }: PropsWithChildren<KidIconProps>) => (
   <svg

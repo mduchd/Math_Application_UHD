@@ -39,7 +39,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({ open, onClos
       instructions: [
         'Tải file ToanVui-Desktop-Setup-v2.4.0.exe về máy tính.',
         'Mở file vừa tải về và bấm "Cài đặt" (Installation).',
-        'Biểu tượng Cú Vàng sẽ xuất hiện ngay trên màn hình Desktop của bạn!',
+        'Biểu tượng Cú Bi sẽ xuất hiện ngay trên màn hình Desktop của bạn!',
       ],
     },
     mac: {
@@ -113,7 +113,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({ open, onClos
           sound.playPop();
           onClose();
         }}
-        className="absolute top-4 right-4 p-2 rounded-2xl bg-amber-100 text-amber-950 hover:bg-amber-200 transition-colors z-20"
+        className="absolute top-4 right-4 p-2 rounded-2xl bg-amber-100 text-slate-900 hover:bg-amber-200 transition-colors z-20"
         aria-label="Đóng cửa sổ"
       >
         <X className="w-5 h-5 stroke-[2.5]" />
@@ -218,7 +218,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({ open, onClos
           </div>
 
           <div className="text-left sm:text-right shrink-0">
-            <span className="inline-block px-3 py-1 bg-white border border-amber-300 rounded-xl text-xs font-black text-amber-950 shadow-2xs">
+            <span className="inline-block px-3 py-1 bg-white border border-amber-300 rounded-xl text-xs font-black text-slate-900 shadow-2xs">
               Dung lượng: {currentInfo.size}
             </span>
           </div>
@@ -237,7 +237,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({ open, onClos
                   onClose();
                 }
               }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-black text-sm border-2 border-amber-500 shadow-md transition-all active:translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#B8DDF2] hover:bg-[#D9EDF7] text-slate-900 font-black text-sm border-2 border-[#76ACC9] shadow-md transition-all active:translate-y-0.5"
             >
               <Download className="w-4 h-4 stroke-[2.5]" />
               <span>Cài Đặt Web App Desktop Ngay</span>

@@ -18,7 +18,7 @@ export const TestimonialsStats: React.FC = () => {
       avatar: 'Cô Lan',
       rating: 5,
       content:
-        'Từ ngày áp dụng nền tảng cho lớp 2A, các con mê tít việc giải toán để tích sao nuôi Cú Vàng. Tính năng phát mã PIN lớp học 6 số giúp các bé vào lớp trong 10 giây mà không cần phụ huynh phải tạo email hay nhớ mật khẩu.',
+        'Từ ngày áp dụng nền tảng cho lớp 2A, các con mê tít việc giải toán để tích sao nuôi Cú Bi. Tính năng phát mã PIN lớp học 6 số giúp các bé vào lớp trong 10 giây mà không cần phụ huynh phải tạo email hay nhớ mật khẩu.',
     },
     {
       author: 'Chị Trần Thu Hương',

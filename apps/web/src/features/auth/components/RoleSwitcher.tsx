@@ -19,12 +19,13 @@ export const RoleSwitcher: React.FC<RoleSwitcherProps> = ({ role, onChange }) =>
   };
 
   return (
-    <div className="auth-role-switcher relative p-1.5 bg-amber-50 rounded-2xl grid grid-cols-2 gap-1.5 select-none border-2 border-amber-200/80">
+    <div className="auth-role-switcher relative p-1.5 bg-slate-100 rounded-2xl grid grid-cols-2 gap-1.5 select-none">
       <button
         type="button"
         onClick={() => handleSelect('student')}
-        className={`relative z-10 rounded-xl px-3 py-2.5 text-sm font-black transition-colors ${
-          role === 'student' ? 'text-amber-950 font-black' : 'text-slate-700 hover:text-slate-900'
+        aria-pressed={role === 'student'}
+        className={`relative z-10 rounded-xl min-h-11 px-3 py-2.5 text-sm font-black transition-colors ${
+          role === 'student' ? 'text-slate-900 font-black' : 'text-slate-700 hover:text-slate-900'
         }`}
       >
         Học sinh
@@ -33,17 +34,18 @@ export const RoleSwitcher: React.FC<RoleSwitcherProps> = ({ role, onChange }) =>
       <button
         type="button"
         onClick={() => handleSelect('teacher')}
-        className={`relative z-10 rounded-xl px-3 py-2.5 text-sm font-black transition-colors ${
-          role === 'teacher' ? 'text-amber-950 font-black' : 'text-slate-700 hover:text-slate-900'
+        aria-pressed={role === 'teacher'}
+        className={`relative z-10 rounded-xl min-h-11 px-3 py-2.5 text-sm font-black transition-colors ${
+          role === 'teacher' ? 'text-slate-900 font-black' : 'text-slate-700 hover:text-slate-900'
         }`}
       >
         Giáo viên
       </button>
 
-      {/* Animated pill background indicator in tactile yellow */}
+      {/* Animated selected role background */}
       <m.div
         layout
-        className="absolute inset-y-1.5 rounded-xl bg-amber-400 shadow-sm border border-amber-500/80"
+        className="absolute inset-y-1.5 rounded-xl bg-kid-blue"
         style={{
           left: role === 'student' ? '6px' : '50%',
           right: role === 'student' ? '50%' : '6px',

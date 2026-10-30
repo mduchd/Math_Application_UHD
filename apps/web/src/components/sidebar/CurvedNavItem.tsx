@@ -77,13 +77,13 @@ export const CurvedNavItem: React.FC<CurvedNavItemProps> = ({
         } ${
           isActive
             ? 'bg-kid-cream dark:bg-[#0B1120] text-amber-950 dark:text-white z-10'
-            : 'text-amber-950 hover:text-amber-950 hover:bg-amber-300/70 dark:text-amber-200/90 dark:hover:text-amber-100 dark:hover:bg-amber-900/40'
+            : 'text-amber-950 hover:text-amber-950 hover:bg-[#D9EDF7] dark:text-amber-200/90 dark:hover:text-amber-100 dark:hover:bg-amber-900/40'
         }`}
       >
         {/* Navigation Icon (icon only, no 3D box) */}
         <Icon
           className="w-7 h-7 shrink-0 transition-transform duration-200 group-hover:scale-110"
-          style={{ '--kid-icon-gold': isActive ? '#FFCA28' : '#FFF7D6' } as React.CSSProperties}
+          style={{ '--kid-icon-gold': isActive ? '#F8E4A8' : '#EEF5F7' } as React.CSSProperties}
         />
 
         {/* Text Label & Badge (when expanded) */}

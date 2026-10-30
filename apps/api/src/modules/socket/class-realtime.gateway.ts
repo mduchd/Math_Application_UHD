@@ -7,6 +7,9 @@ import {
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { ClassroomMember, MembershipStatus } from '@kid-elearning/types';
+import { JwtService } from '@nestjs/jwt';
+import { prisma } from '../../database/prisma';
+import { JwtPayload } from '../auth/jwt.strategy';
 
 @WebSocketGateway({
   cors: {
@@ -14,17 +17,36 @@ import { ClassroomMember, MembershipStatus } from '@kid-elearning/types';
   },
 })
 export class ClassRealtimeGateway {
+  constructor(private readonly jwtService: JwtService) {}
+
   @WebSocketServer()
   server: Server;
 
   @SubscribeMessage('join_room')
-  handleJoinRoom(
+  async handleJoinRoom(
     @ConnectedSocket() client: Socket,
     @MessageBody() data: { roomId: string },
   ) {
-    client.join(data.roomId);
-    console.log(`Client ${client.id} joined room ${data.roomId}`);
-    return { event: 'joined', roomId: data.roomId };
+    const token: unknown = client.handshake.auth?.token;
+    if (typeof token !== 'string' || typeof data?.roomId !== 'string') return { event: 'forbidden' };
+
+    let payload: JwtPayload;
+    try {
+      payload = await this.jwtService.verifyAsync<JwtPayload>(token);
+    } catch {
+      return { event: 'forbidden' };
+    }
+    const user = await prisma.user.findUnique({ where: { id: payload.sub }, select: { id: true, role: true } });
+    if (!user) return { event: 'forbidden' };
+
+    const isOwnRoom = user.role === 'STUDENT' && data.roomId === `student_${user.id}`;
+    const classroomId = data.roomId.startsWith('class_') ? data.roomId.slice(6) : '';
+    const ownsClass = user.role === 'TEACHER' && classroomId
+      ? await prisma.classroom.findFirst({ where: { id: classroomId, teacherId: user.id }, select: { id: true } })
+      : null;
+    if (!isOwnRoom && !ownsClass) return { event: 'forbidden' };
+    await client.join(data.roomId);
+    return { event: 'joined', data: { roomId: data.roomId } };
   }
 
   /**

@@ -3,6 +3,7 @@
 import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AuthContainer, AuthRole } from '@/features/auth';
+import { localRedirect } from '@/features/auth/utils/redirect';
 
 function RegisterPageContent() {
   const searchParams = useSearchParams();
@@ -14,6 +15,7 @@ function RegisterPageContent() {
     <AuthContainer
       mode="register"
       initialRole={initialRole}
+      redirectPath={localRedirect(searchParams.get('redirect'))}
     />
   );
 }

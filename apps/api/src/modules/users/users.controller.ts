@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Body,
   Controller,
+  ForbiddenException,
   Get,
   NotFoundException,
   Param,
@@ -10,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
 
 @Controller('users')
 export class UsersController {
@@ -36,7 +38,10 @@ export class UsersController {
 
   @UseGuards(JwtAuthGuard)
   @Get(':id')
-  async getUser(@Param('id') id: string) {
+  async getUser(@Param('id') id: string, @CurrentUser('id') currentUserId: string) {
+    if (id !== currentUserId) {
+      throw new ForbiddenException('Bạn không có quyền xem hồ sơ này.');
+    }
     const user = await this.usersService.findById(id);
     if (!user) {
       throw new NotFoundException('Không tìm thấy người dùng.');

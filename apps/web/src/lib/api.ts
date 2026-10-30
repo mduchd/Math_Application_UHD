@@ -1,6 +1,7 @@
 import type {
   AILearningPlan,
   AssessmentQuestion,
+  AssessmentHistoryItem,
   AuthResponse,
   Classroom,
   ClassroomMember,
@@ -12,8 +13,15 @@ import type {
   StudentRegisterInput,
   TeacherLoginInput,
   TeacherRegisterInput,
+  TeacherStudent,
   UpgradeGuestInput,
   User,
+  GameMapId,
+  GameProgress,
+  GameDifficulty,
+  GameAttempt,
+  GameCompletionResult,
+  GamificationSummary,
 } from '@kid-elearning/types';
 import Cookies from 'js-cookie';
 
@@ -23,6 +31,36 @@ const TOKEN_KEY = 'kid_auth_token';
 const USER_KEY = 'kid_user';
 const GUEST_KEY = 'kid_is_guest';
 
+export async function getGameProgress(): Promise<GameProgress[]> {
+  return request('/games/progress');
+}
+export async function getGameHistory(): Promise<GameAttempt[]> {
+  return request('/games/history');
+}
+export async function completeGameGate(
+  mapId: GameMapId,
+  gateId: number,
+  answers: string[],
+  difficulty: GameDifficulty,
+  missedIndexes: number[],
+  attemptId: string,
+): Promise<GameCompletionResult> {
+  return request(`/games/${mapId}/gates/${gateId}/complete`, {
+    method: 'POST',
+    body: JSON.stringify({ answers, difficulty, missedIndexes, attemptId }),
+  });
+}
+export async function getGamificationSummary(): Promise<GamificationSummary> {
+  return request('/gamification/summary');
+}
+export async function claimGamificationReward(rewardId: string): Promise<GamificationSummary> {
+  return request(`/gamification/rewards/${rewardId}/claim`, { method: 'POST' });
+}
+
+export function getRealtimeOrigin(): string {
+  return new URL(apiBaseUrl, window.location.origin).origin;
+}
+
 export function getStoredToken(): string | null {
   if (typeof window === 'undefined') return null;
   return Cookies.get(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || null;
@@ -30,6 +68,11 @@ export function getStoredToken(): string | null {
 
 export function setStoredAuth(token: string, user: User) {
   if (typeof window === 'undefined') return;
+  const previousUser = getStoredUser();
+  if (previousUser?.id !== user.id) {
+    localStorage.removeItem('kid_submission');
+    localStorage.removeItem('kid_plan');
+  }
   Cookies.set(TOKEN_KEY, token, { expires: 7, sameSite: 'lax' });
   Cookies.set('kid_user_role', user.role, { expires: 7, sameSite: 'lax' });
   Cookies.set(GUEST_KEY, user.isGuest ? 'true' : 'false', { expires: 7, sameSite: 'lax' });
@@ -79,7 +122,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     const body = await response.json().catch(() => null);
     const message = Array.isArray(body?.message)
       ? body.message.join(', ')
-      : body?.message ?? 'Không thể kết nối tới hệ thống. Vui lòng thử lại.';
+      : (body?.message ?? 'Không thể kết nối tới hệ thống. Vui lòng thử lại.');
     throw new Error(message);
   }
 
@@ -200,17 +243,28 @@ export async function createGuestStudent(input: {
   });
 }
 
-export async function submitAssessment(studentId: string, answers: Record<string, string>) {
-  return request<{ gradeResult: AssessmentResult; learningPlan: AILearningPlan }>('/assessment/submit', {
-    method: 'POST',
-    body: JSON.stringify({ studentId, answers }),
-  });
+export async function submitAssessment(answers: Record<string, string>) {
+  return request<{ gradeResult: AssessmentResult; learningPlan: AILearningPlan }>(
+    '/assessment/submit',
+    {
+      method: 'POST',
+      body: JSON.stringify({ answers }),
+    },
+  );
+}
+
+export async function getAssessmentHistory(): Promise<AssessmentHistoryItem[]> {
+  return request<AssessmentHistoryItem[]>('/assessment/history');
 }
 
 // --- CLASSROOMS APIS (AUTHENTICATED) ---
 
 export async function getMyTeacherClasses(): Promise<Classroom[]> {
   return request<Classroom[]>('/classrooms/teacher/my-classes');
+}
+
+export async function getTeacherStudents(): Promise<TeacherStudent[]> {
+  return request<TeacherStudent[]>('/classrooms/teacher/students');
 }
 
 export async function createTeacherClass(name: string, gradeLevel: number = 3): Promise<Classroom> {
@@ -277,7 +331,11 @@ export async function getTeacherAnalytics(): Promise<{
   return request('/classrooms/teacher/analytics');
 }
 
-export async function seedDemoClass(): Promise<{ success: boolean; message: string; classroomId: string }> {
+export async function seedDemoClass(): Promise<{
+  success: boolean;
+  message: string;
+  classroomId: string;
+}> {
   return request('/classrooms/teacher/seed-demo', {
     method: 'POST',
   });
@@ -298,6 +356,13 @@ export async function createLibraryItem(dto: CreateLibraryItemDto): Promise<Libr
     method: 'POST',
     body: JSON.stringify(dto),
   });
+}
+
+export async function updateLibraryItem(
+  itemId: string,
+  dto: CreateLibraryItemDto,
+): Promise<LibraryItem> {
+  return request<LibraryItem>(`/library/${itemId}`, { method: 'PATCH', body: JSON.stringify(dto) });
 }
 
 export async function toggleLibraryItemVisibility(itemId: string): Promise<LibraryItem> {

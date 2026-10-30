@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "npm run build --prefix ../../packages/types",
     "clean": "node -e \"const fs = require('fs'); fs.rmSync('.next', { recursive: true, force: true });\"",
     "dev": "next dev -p 3000",
     "dev:clean": "npm run clean && next dev -p 3000",

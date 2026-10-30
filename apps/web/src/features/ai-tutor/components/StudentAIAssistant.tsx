@@ -26,16 +26,16 @@ const INITIAL_MESSAGES = (studentName?: string, gradeLevel?: string | number): A
   {
     id: 'intro-student',
     role: 'assistant',
-    content: `Chào ${studentName ? studentName : 'bạn nhỏ'}! 🦉 Mình là **Gia Sư Cú Vàng** của lớp Toán Vui.\n\nBé có bài toán nào chưa hiểu, cần gợi ý cách giải hay muốn đố vui toán học thì cứ nhắn cho mình nhé! ⭐`,
+    content: `Chào ${studentName ? studentName : 'bạn nhỏ'}! 🦉 Mình là **Gia Sư Cú Bi** của lớp Toán Vui.\n\nBé có bài toán nào chưa hiểu, cần gợi ý cách giải hay muốn đố vui toán học thì cứ nhắn cho mình nhé! ⭐`,
     time: 'Vừa xong',
   },
 ];
 
 const MATH_SUGGESTIONS = [
-  { label: '🧮 56 : 8 = ?', prompt: '56 chia 8 bằng mấy hả Cú Vàng?' },
+  { label: '🧮 56 : 8 = ?', prompt: '56 chia 8 bằng mấy hả Cú Bi?' },
   { label: '📐 Chu vi chữ nhật', prompt: 'Công thức tính chu vi hình chữ nhật là gì?' },
   { label: '⚡ Mẹo tính nhẩm', prompt: 'Chỉ cho em mẹo tính nhẩm nhanh với số 11!' },
-  { label: '🎲 Đố vui toán học', prompt: 'Đố em một câu đố toán học vui đi Cú Vàng!' },
+  { label: '🎲 Đố vui toán học', prompt: 'Đố em một câu đố toán học vui đi Cú Bi!' },
 ];
 
 export const StudentAIAssistant: React.FC = () => {
@@ -181,7 +181,7 @@ export const StudentAIAssistant: React.FC = () => {
       const botMessage: AIMessage = {
         id: `bot-${Date.now()}`,
         role: 'assistant',
-        content: data.reply || 'Cú Vàng đang lắng nghe! Bé có câu hỏi nào nữa không?',
+        content: data.reply || 'Cú Bi đang lắng nghe! Bé có câu hỏi nào nữa không?',
         time: timeString,
       };
 
@@ -198,7 +198,7 @@ export const StudentAIAssistant: React.FC = () => {
         id: `err-${Date.now()}`,
         role: 'assistant',
         content:
-          '🦉 Cú Vàng đang suy nghĩ thêm một chút, bé thử bấm lại hoặc chọn các câu hỏi gợi ý bên dưới nhé!',
+          '🦉 Cú Bi đang suy nghĩ thêm một chút, bé thử bấm lại hoặc chọn các câu hỏi gợi ý bên dưới nhé!',
         time: timeString,
       };
       setMessages((prev) => [...prev, errorMessage]);
@@ -226,17 +226,17 @@ export const StudentAIAssistant: React.FC = () => {
                 className="mb-2 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-extrabold text-xs px-3.5 py-2 rounded-2xl border-2 border-amber-300 dark:border-amber-600 shadow-lg flex items-center gap-1.5 cursor-pointer relative"
                 onClick={toggleChat}
               >
-                <span>🦉 Có bài khó? Hỏi Cú Vàng nhé!</span>
+                <span>🦉 Có bài khó? Hỏi Cú Bi nhé!</span>
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
                 <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-white dark:bg-slate-800 border-b-2 border-r-2 border-amber-300 dark:border-amber-600 rotate-45" />
               </m.div>
             )}
 
-            {/* Nút bấm tròn hình Mascot Cú Vàng */}
+            {/* Nút bấm tròn hình Mascot Cú Bi */}
             <m.button
               type="button"
               onClick={toggleChat}
-              aria-label="Mở Gia Sư Cú Vàng AI"
+              aria-label="Mở Gia Sư Cú Bi AI"
               whileHover={{ scale: 1.08, y: -2 }}
               whileTap={{ scale: 0.95, y: 1 }}
               transition={playfulSpring}
@@ -273,7 +273,7 @@ export const StudentAIAssistant: React.FC = () => {
                 : 'bottom-20 md:bottom-6 right-3 md:right-6 w-[94vw] sm:w-[420px] h-[580px] max-h-[82vh]'
             }`}
           >
-            {/* Header: Gia sư Cú Vàng + Tiện ích */}
+            {/* Header: Gia sư Cú Bi + Tiện ích */}
             <header className="px-4 py-3 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 dark:from-amber-500 dark:via-amber-400 dark:to-amber-500 border-b-2 border-amber-500 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 shrink-0 bg-white/70 dark:bg-slate-900/60 rounded-2xl p-1 border border-amber-600/30 flex items-center justify-center shadow-xs">
@@ -282,7 +282,7 @@ export const StudentAIAssistant: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-1.5">
                     <h2 className="font-display font-black text-sm md:text-base text-amber-950 leading-tight">
-                      Gia Sư Cú Vàng AI
+                      Gia Sư Cú Bi AI
                     </h2>
                     <span className="px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 border border-amber-600/30 text-[9px] font-black text-amber-900 dark:text-amber-200">
                       Toán Vui
@@ -358,12 +358,12 @@ export const StudentAIAssistant: React.FC = () => {
                           {message.time}
                         </span>
 
-                        {/* Nút bấm nghe giọng đọc cho tin nhắn của Cú Vàng */}
+                        {/* Nút bấm nghe giọng đọc cho tin nhắn của Cú Bi */}
                         {isBot && (
                           <button
                             type="button"
                             onClick={() => speakText(message.content)}
-                            title="Nghe Cú Vàng đọc lời giải"
+                            title="Nghe Cú Bi đọc lời giải"
                             className="inline-flex items-center gap-1 text-[10px] font-black text-amber-800 dark:text-amber-300 hover:text-amber-950 bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded-lg border border-amber-200 dark:border-amber-800 transition-colors"
                           >
                             {isSpeaking ? (
@@ -395,7 +395,7 @@ export const StudentAIAssistant: React.FC = () => {
                     <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
                     <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse delay-150" />
                     <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse delay-300" />
-                    <span className="ml-1 text-slate-800 dark:text-slate-200 font-extrabold">Cú Vàng đang tính toán...</span>
+                    <span className="ml-1 text-slate-800 dark:text-slate-200 font-extrabold">Cú Bi đang tính toán...</span>
                   </div>
                 </div>
               )}
@@ -438,7 +438,7 @@ export const StudentAIAssistant: React.FC = () => {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Nhập bài toán hoặc câu hỏi cho Cú Vàng..."
+                placeholder="Nhập bài toán hoặc câu hỏi cho Cú Bi..."
                 className="flex-1 bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 focus:border-amber-400 focus:bg-white dark:focus:bg-slate-800 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-white placeholder:text-slate-400 outline-none transition-all"
                 disabled={isLoading}
               />

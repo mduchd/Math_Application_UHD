@@ -51,14 +51,14 @@ export const WebAppInstallCard: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-amber-400 border-2 border-amber-500 text-amber-950 flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#B8DDF2] border-2 border-[#76ACC9] text-slate-900 flex items-center justify-center shadow-sm shrink-0">
             <Laptop className="w-6 h-6 stroke-[2.2]" />
           </div>
           <div>
             <h3 className="font-display font-black text-xl sm:text-2xl text-slate-900 tracking-tight">
               Cài Đặt App Web Toán Vui Trực Tiếp ⚡
             </h3>
-            <p className="text-xs sm:text-sm font-bold text-amber-950/80 mt-0.5">
+            <p className="text-xs sm:text-sm font-bold text-slate-900/80 mt-0.5">
               Công nghệ Web App (PWA) cài đặt tức thì không tốn dung lượng
             </p>
           </div>
@@ -74,7 +74,7 @@ export const WebAppInstallCard: React.FC = () => {
           <button
             type="button"
             onClick={handleInstallClick}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-amber-950 font-black text-sm sm:text-base border-2 border-amber-500 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 select-none shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#B8DDF2] hover:bg-[#D9EDF7] active:bg-[#A5D3EB] text-slate-900 font-black text-sm sm:text-base border-2 border-[#76ACC9] shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 select-none shrink-0"
           >
             <Download className="w-5 h-5 stroke-[2.5]" />
             <span>Cài App Web Vào Máy (0đ)</span>
@@ -151,7 +151,7 @@ export const WebAppInstallCard: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-bold text-slate-700">
             {/* iPad / iPhone Safari */}
             <div className="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2">
-              <div className="font-black text-amber-950 flex items-center gap-1.5">
+              <div className="font-black text-slate-900 flex items-center gap-1.5">
                 <Smartphone className="w-4 h-4 text-amber-700" />
                 <span>Dành cho iPad / iPhone (Trình duyệt Safari):</span>
               </div>

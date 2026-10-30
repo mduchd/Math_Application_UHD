@@ -74,7 +74,7 @@ export const SEASONS: Record<SeasonId, SeasonInfo> = {
     colors: {
       primary: '#EA580C',
       primaryDeep: '#C2410C',
-      accent: '#EAB308',
+      accent: '#4B89A9',
       accentDeep: '#CA8A04',
       badgeBg: '#FFEDD5',
       badgeText: '#9A3412',

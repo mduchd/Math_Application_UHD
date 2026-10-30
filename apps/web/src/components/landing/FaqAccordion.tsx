@@ -16,7 +16,7 @@ const FAQS: FaqItem[] = [
     id: 'faq-1',
     question: 'Bé học lớp 1 mới học đánh vần có tự sử dụng được không?',
     answer:
-      'Hoàn toàn được! Nền tảng tích hợp sẵn nút loa giọng đọc audio chuẩn tiếng Việt truyền cảm cho tất cả các câu hỏi, bài tập và tình huống kỹ năng sống. Các bé chỉ cần bấm nút Loa là có thể nghe Cú Vàng đọc đề bài chậm rãi, rõ ràng.',
+      'Hoàn toàn được! Nền tảng tích hợp sẵn nút loa giọng đọc audio chuẩn tiếng Việt truyền cảm cho tất cả các câu hỏi, bài tập và tình huống kỹ năng sống. Các bé chỉ cần bấm nút Loa là có thể nghe Cú Bi đọc đề bài chậm rãi, rõ ràng.',
   },
   {
     id: 'faq-2',

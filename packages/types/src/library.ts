@@ -3,6 +3,13 @@ import { UserRole } from './user';
 export type VisibilityState = 'PUBLIC' | 'PRIVATE';
 export type LibraryItemType = 'EXERCISE' | 'QUIZ' | 'FLASHCARD';
 
+export interface LibraryQuestion {
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
 export interface LibraryItem {
   id: string;
   authorId: string;

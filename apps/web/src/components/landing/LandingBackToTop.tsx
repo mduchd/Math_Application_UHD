@@ -57,7 +57,7 @@ export const LandingBackToTop: React.FC = () => {
           whileHover={{ y: -3, scale: 1.05 }}
           whileTap={{ y: 2, scale: 0.95 }}
           transition={playfulSpring}
-          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 group flex items-center gap-2.5 p-2 sm:pl-2.5 sm:pr-4 sm:py-2.5 rounded-full sm:rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 text-amber-950 border-2 border-amber-600 shadow-tactile-yellow hover:brightness-105 active:shadow-none transition-all cursor-pointer select-none"
+          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 group flex items-center gap-2.5 p-2 sm:pl-2.5 sm:pr-4 sm:py-2.5 rounded-full sm:rounded-2xl bg-[#B8DDF2] text-slate-900 border-2 border-[#76ACC9] shadow-tactile-blue hover:brightness-105 active:shadow-none transition-all cursor-pointer select-none"
         >
           {/* Circular Progress Ring with Upward Arrow */}
           <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shrink-0">
@@ -94,11 +94,11 @@ export const LandingBackToTop: React.FC = () => {
             </svg>
 
             {/* Centered Arrow Icon */}
-            <ArrowUp className="relative z-10 w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-950 stroke-[3] transition-transform duration-200 group-hover:-translate-y-0.5" />
+            <ArrowUp className="relative z-10 w-4 h-4 sm:w-4.5 sm:h-4.5 text-slate-900 stroke-[3] transition-transform duration-200 group-hover:-translate-y-0.5" />
           </div>
 
           {/* Desktop Text */}
-          <span className="hidden sm:inline-block font-display font-black text-xs sm:text-sm text-amber-950 tracking-tight whitespace-nowrap pr-1">
+          <span className="hidden sm:inline-block font-display font-black text-xs sm:text-sm text-slate-900 tracking-tight whitespace-nowrap pr-1">
             Lên đầu trang
           </span>
         </m.button>

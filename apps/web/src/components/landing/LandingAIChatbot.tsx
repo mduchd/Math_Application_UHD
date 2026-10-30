@@ -25,13 +25,13 @@ const INITIAL_MESSAGES: Message[] = [
     id: 'intro-1',
     role: 'assistant',
     content:
-      'Xin chào! Mình là Cú Vàng AI 🦉. Bé hoặc Ba Mẹ cần hỏi toán hay thông tin gì cứ nhắn cho mình nhé!',
+      'Xin chào! Mình là Cú Bi AI 🦉. Bé hoặc Ba Mẹ cần hỏi toán hay thông tin gì cứ nhắn cho mình nhé!',
     time: 'Vừa xong',
   },
 ];
 
 const SUGGESTIONS = [
-  { label: '25 + 38 = ?', prompt: '25 + 38 bằng mấy hả Cú Vàng?' },
+  { label: '25 + 38 = ?', prompt: '25 + 38 bằng mấy hả Cú Bi?' },
   { label: 'Gặp người lạ cho kẹo', prompt: 'Khi gặp người lạ cho kẹo thì bé nên làm gì để an toàn?' },
   { label: 'Nhận 50 Sao Vàng', prompt: 'Làm thế nào để bé nhận được 50 Sao Vàng đổi trang phục?' },
   { label: 'Mã PIN lớp học', prompt: 'Mã PIN lớp học của học sinh là gì và lấy ở đâu?' },
@@ -121,7 +121,7 @@ export const LandingAIChatbot: React.FC = () => {
       const botMessage: Message = {
         id: `bot-${Date.now()}`,
         role: 'assistant',
-        content: data.reply || 'Cú Vàng đang lắng nghe! Bạn có câu hỏi nào nữa không?',
+        content: data.reply || 'Cú Bi đang lắng nghe! Bạn có câu hỏi nào nữa không?',
         time: timeString,
       };
 
@@ -132,7 +132,7 @@ export const LandingAIChatbot: React.FC = () => {
       const errorMessage: Message = {
         id: `err-${Date.now()}`,
         role: 'assistant',
-        content: '🦉 Cú Vàng đang suy nghĩ thêm một chút, bạn thử bấm lại hoặc chọn các câu hỏi gợi ý bên dưới nhé!',
+        content: '🦉 Cú Bi đang suy nghĩ thêm một chút, bạn thử bấm lại hoặc chọn các câu hỏi gợi ý bên dưới nhé!',
         time: timeString,
       };
       setMessages((prev) => [...prev, errorMessage]);
@@ -152,15 +152,15 @@ export const LandingAIChatbot: React.FC = () => {
             <m.button
               type="button"
               onClick={toggleChat}
-              aria-label="Mở chat Cú Vàng AI"
+              aria-label="Mở chat Cú Bi AI"
               whileHover={{ y: -3, scale: 1.05 }}
               whileTap={{ y: 2, scale: 0.95 }}
               transition={playfulSpring}
-              className="group flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full sm:rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 text-amber-950 border-2 border-amber-600 shadow-tactile-yellow hover:brightness-105 active:shadow-none transition-all cursor-pointer"
+              className="group flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full sm:rounded-2xl bg-[#B8DDF2] text-slate-900 border-2 border-[#76ACC9] shadow-tactile-blue hover:brightness-105 active:shadow-none transition-all cursor-pointer"
             >
               <span className="text-xl sm:text-2xl">🦉</span>
-              <span className="font-display font-black text-xs sm:text-sm text-amber-950 tracking-tight">
-                Hỏi Cú Vàng AI
+              <span className="font-display font-black text-xs sm:text-sm text-slate-900 tracking-tight">
+                Hỏi Cú Bi AI
               </span>
             </m.button>
           </div>
@@ -197,8 +197,8 @@ export const LandingAIChatbot: React.FC = () => {
               <div className="bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 px-3.5 py-2.5 border-b-2 border-amber-400/80 flex items-center justify-between shadow-xs shrink-0 select-none">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="text-xl shrink-0">🦉</span>
-                  <h3 className="font-display font-black text-sm text-amber-950 truncate">
-                    Cú Vàng AI
+                  <h3 className="font-display font-black text-sm text-slate-900 truncate">
+                    Cú Bi AI
                   </h3>
                 </div>
 
@@ -207,7 +207,7 @@ export const LandingAIChatbot: React.FC = () => {
                   <button
                     type="button"
                     onClick={toggleFullscreen}
-                    className="p-1.5 text-amber-950 hover:bg-amber-500/25 rounded-lg transition-colors cursor-pointer"
+                    className="p-1.5 text-slate-900 hover:bg-amber-500/25 rounded-lg transition-colors cursor-pointer"
                     title={isFullscreen ? 'Thu nhỏ' : 'Phóng to'}
                     aria-label={isFullscreen ? 'Thu nhỏ' : 'Phóng to'}
                   >
@@ -222,7 +222,7 @@ export const LandingAIChatbot: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="p-1.5 text-amber-950 hover:bg-amber-500/25 rounded-lg transition-colors cursor-pointer"
+                    className="p-1.5 text-slate-900 hover:bg-amber-500/25 rounded-lg transition-colors cursor-pointer"
                     title="Xóa đoạn chat"
                     aria-label="Xóa đoạn chat"
                   >
@@ -233,7 +233,7 @@ export const LandingAIChatbot: React.FC = () => {
                   <button
                     type="button"
                     onClick={toggleChat}
-                    className="p-1.5 text-amber-950 hover:bg-amber-500/25 rounded-lg transition-colors cursor-pointer"
+                    className="p-1.5 text-slate-900 hover:bg-amber-500/25 rounded-lg transition-colors cursor-pointer"
                     title="Đóng"
                     aria-label="Đóng"
                   >
@@ -244,7 +244,7 @@ export const LandingAIChatbot: React.FC = () => {
 
               {/* Chat Body & Fullscreen Companion Owl */}
               <div className="flex-1 flex overflow-hidden">
-                {/* Con Cú Vàng ở bên cạnh khi phóng to toàn màn hình */}
+                {/* Con Cú Bi ở bên cạnh khi phóng to toàn màn hình */}
                 {isFullscreen && (
                   <div className="hidden md:flex w-64 bg-gradient-to-b from-amber-100/70 via-amber-50 to-white border-r-2 border-amber-200/80 p-5 flex-col items-center justify-center text-center select-none shrink-0">
                     <div
@@ -255,11 +255,11 @@ export const LandingAIChatbot: React.FC = () => {
                         );
                       }}
                       className="flex flex-col items-center gap-3 cursor-pointer hover:scale-105 active:scale-95 transition-transform"
-                      title="Bấm vào Cú Vàng để tương tác"
+                      title="Bấm vào Cú Bi để tương tác"
                     >
                       <MascotOwl size="lg" mood={owlMood} className="drop-shadow-md" />
-                      <span className="font-display font-black text-xs text-amber-950 bg-white border-2 border-amber-300 rounded-full px-3 py-1 shadow-xs">
-                        Cú Vàng AI 🦉
+                      <span className="font-display font-black text-xs text-slate-900 bg-white border-2 border-amber-300 rounded-full px-3 py-1 shadow-xs">
+                        Cú Bi AI 🦉
                       </span>
                     </div>
                   </div>
@@ -307,7 +307,7 @@ export const LandingAIChatbot: React.FC = () => {
                       <div className="w-6 h-6 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-xs shrink-0">
                         🦉
                       </div>
-                      <div className="bg-white border-2 border-amber-200/80 rounded-2xl rounded-tl-xs px-3 py-1.5 shadow-xs flex items-center gap-1.5 text-xs font-bold text-amber-950">
+                      <div className="bg-white border-2 border-amber-200/80 rounded-2xl rounded-tl-xs px-3 py-1.5 shadow-xs flex items-center gap-1.5 text-xs font-bold text-slate-900">
                         <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-bounce" />
                         <span
                           className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-bounce"
@@ -333,7 +333,7 @@ export const LandingAIChatbot: React.FC = () => {
                     type="button"
                     onClick={() => handleSend(item.prompt)}
                     disabled={isLoading}
-                    className="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300/80 text-[11px] font-extrabold text-amber-950 whitespace-nowrap shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300/80 text-[11px] font-extrabold text-slate-900 whitespace-nowrap shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -356,16 +356,16 @@ export const LandingAIChatbot: React.FC = () => {
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Nhập câu hỏi..."
                     disabled={isLoading}
-                    className="flex-1 bg-slate-50 border-2 border-amber-200/90 focus:border-amber-500 focus:bg-white rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 placeholder:text-slate-400 !outline-none focus:!outline-none focus-visible:!outline-none ring-0 focus:ring-0 transition-colors"
+                    className="flex-1 bg-slate-50 border-2 border-amber-200/90 focus:border-[#76ACC9] focus:bg-white rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 placeholder:text-slate-400 !outline-none focus:!outline-none focus-visible:!outline-none ring-0 focus:ring-0 transition-colors"
                     style={{ outline: 'none' }}
                   />
                   <button
                     type="submit"
                     disabled={!input.trim() || isLoading}
                     aria-label="Gửi tin nhắn"
-                    className="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 border-2 border-amber-600 shadow-tactile-yellow active:shadow-none active:translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0"
+                    className="p-2 sm:px-2.5 sm:py-2 rounded-xl bg-[#B8DDF2] hover:bg-[#D9EDF7] text-slate-900 border-2 border-[#76ACC9] shadow-tactile-blue active:shadow-none active:translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0"
                   >
-                    <Send className="w-3.5 h-3.5 text-amber-950 stroke-[2.5]" />
+                    <Send className="w-3.5 h-3.5 text-slate-900 stroke-[2.5]" />
                   </button>
                 </form>
               </div>

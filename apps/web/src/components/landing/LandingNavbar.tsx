@@ -135,35 +135,35 @@ export const LandingNavbar: React.FC = () => {
             <nav aria-label="Điều hướng chính" className="hidden items-center justify-self-center lg:flex">
               <button
                 onClick={() => handleNavClick('#chuong-trinh')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
+                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
               >
                 Chương trình
               </button>
 
               <button
                 onClick={() => handleNavClick('#kham-pha')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
+                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
               >
                 Khám phá
               </button>
 
               <button
                 onClick={() => handleNavClick('#thay-co')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
+                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
               >
                 Dành cho Thầy Cô
               </button>
 
               <button
                 onClick={() => handleNavClick('#tai-app')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
+                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
               >
                 Bản máy tính
               </button>
 
               <button
                 onClick={() => handleNavClick('#hoi-dap')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
+                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
               >
                 Hỏi đáp
               </button>
@@ -175,7 +175,7 @@ export const LandingNavbar: React.FC = () => {
               <Link
                 href="/login"
                 onClick={() => sound.playPop()}
-                className="flex h-10 items-center justify-center rounded-xl border border-amber-500 bg-amber-400 px-3.5 text-sm font-black text-amber-950 shadow-[0_4px_10px_rgba(245,158,11,0.22)] transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 sm:px-4"
+                className="flex h-10 items-center justify-center rounded-xl border border-[#76ACC9] bg-[#B8DDF2] px-3.5 text-sm font-black text-slate-900 shadow-[0_4px_10px_rgba(245,158,11,0.22)] transition-colors hover:bg-[#D9EDF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 sm:px-4"
               >
                 <span>Đăng nhập</span>
               </Link>
@@ -217,7 +217,7 @@ export const LandingNavbar: React.FC = () => {
                 <button
                   key={item.href}
                   onClick={() => handleNavClick(item.href)}
-                  className="flex w-full items-center rounded-2xl px-4 py-3 text-left text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-100 hover:text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                  className="flex w-full items-center rounded-2xl px-4 py-3 text-left text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                 >
                   {item.label}
                 </button>
@@ -231,7 +231,7 @@ export const LandingNavbar: React.FC = () => {
                   sound.playPop();
                   setMobileMenuOpen(false);
                 }}
-                className="flex w-full items-center justify-center rounded-2xl border-2 border-amber-500 bg-amber-400 py-3 text-center text-sm font-black text-amber-950 shadow-md transition-colors hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                className="flex w-full items-center justify-center rounded-2xl border-2 border-[#76ACC9] bg-[#B8DDF2] py-3 text-center text-sm font-black text-slate-900 shadow-md transition-colors hover:bg-[#D9EDF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
               >
                 <span>Đăng Nhập Tài Khoản</span>
               </Link>

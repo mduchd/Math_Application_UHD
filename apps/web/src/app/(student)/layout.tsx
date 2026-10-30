@@ -12,6 +12,7 @@ import {
   KidPlanIcon,
 } from '@/components/kid/icons';
 import { useAppStore } from '@/stores/useAppStore';
+import { getGamificationSummary } from '@/lib/api';
 import { sound } from '@/lib/sound';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { useThemeStore } from '@/features/theme';
@@ -20,13 +21,13 @@ import { CurvedSidebar, type SidebarNavItem } from '@/components/sidebar';
 import { StudentTopHeader } from '@/components/student/StudentTopHeader';
 import { StudentMobileNav } from '@/components/student/StudentMobileNav';
 import { GuestBanner } from '@/components/student/GuestBanner';
+import TeacherLayout from '@/features/teacher-layout/components/TeacherLayout';
 
 const studentNavItems: SidebarNavItem[] = [
   {
     href: '/classroom',
     label: 'Lớp học của em',
     icon: KidClassroomIcon,
-    badge: { text: '3 lớp', variant: 'emerald' },
   },
   {
     href: '/assessment',
@@ -49,7 +50,6 @@ const studentNavItems: SidebarNavItem[] = [
     href: '/lessons',
     label: 'Bài học',
     icon: KidLessonIcon,
-    badge: { text: '12 bài', variant: 'sky' },
   },
   {
     href: '/games',
@@ -61,21 +61,19 @@ const studentNavItems: SidebarNavItem[] = [
     href: '/life-skills',
     label: 'Kỹ năng sống',
     icon: KidLifeSkillsIcon,
-    badge: { text: '+50 ⭐', variant: 'amber' },
   },
 ];
 
-export default function StudentLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function StudentLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const currentUser = useAppStore((state) => state.currentUser);
+  const currentUserId = currentUser?.id;
+  const currentUserRole = currentUser?.role;
   const stars = useAppStore((state) => state.stars);
   const hydrate = useAppStore((state) => state.hydrate);
   const logout = useAppStore((state) => state.logout);
+  const setStars = useAppStore((state) => state.setStars);
 
   const theme = useThemeStore((state) => state.theme);
   const hydrateTheme = useThemeStore((state) => state.hydrate);
@@ -85,11 +83,25 @@ export default function StudentLayout({
     hydrateTheme();
   }, [hydrate, hydrateTheme]);
 
+  useEffect(() => {
+    if (!currentUserId || currentUserRole !== 'STUDENT') return;
+    void getGamificationSummary()
+      .then((summary) => setStars(summary.stars))
+      .catch(() => undefined);
+  }, [currentUserId, currentUserRole, setStars]);
+
   const handleLogout = () => {
     sound.playPop();
     logout();
     router.push('/login?role=student');
   };
+
+  if (
+    currentUser?.role === 'TEACHER' &&
+    ['/library', '/lessons', '/games', '/life-skills'].includes(pathname)
+  ) {
+    return <TeacherLayout>{children}</TeacherLayout>;
+  }
 
   return (
     <div
@@ -113,11 +125,7 @@ export default function StudentLayout({
       {/* 2. MAIN CONTENT AREA */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen">
         {/* Top Header with Search, Stats & Avatar */}
-        <StudentTopHeader
-          currentUser={currentUser}
-          stars={stars}
-          onLogout={handleLogout}
-        />
+        <StudentTopHeader currentUser={currentUser} stars={stars} onLogout={handleLogout} />
 
         {/* Guest Mode Notification Banner */}
         <GuestBanner />
@@ -132,7 +140,7 @@ export default function StudentLayout({
       <StudentMobileNav items={studentNavItems} currentPath={pathname} />
 
       {/* 4. AI TUTOR COMPANION */}
-      <StudentAIAssistant />
+      {pathname !== '/games' && <StudentAIAssistant />}
     </div>
   );
 }

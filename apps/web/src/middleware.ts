@@ -37,7 +37,7 @@ export function middleware(request: NextRequest) {
     if (!token || role !== 'TEACHER') {
       const loginUrl = new URL('/login', request.url);
       loginUrl.searchParams.set('role', 'teacher');
-      loginUrl.searchParams.set('redirect', pathname);
+      loginUrl.searchParams.set('redirect', `${pathname}${request.nextUrl.search}`);
       return NextResponse.redirect(loginUrl);
     }
   }
@@ -47,7 +47,7 @@ export function middleware(request: NextRequest) {
     if (!token) {
       const loginUrl = new URL('/login', request.url);
       loginUrl.searchParams.set('role', 'student');
-      loginUrl.searchParams.set('redirect', pathname);
+      loginUrl.searchParams.set('redirect', `${pathname}${request.nextUrl.search}`);
       return NextResponse.redirect(loginUrl);
     }
   }

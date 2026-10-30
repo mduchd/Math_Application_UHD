@@ -97,21 +97,22 @@ export const TeacherRegisterForm: React.FC = () => {
         <label className="mb-2 block text-sm font-black text-slate-800">
           Lớp phụ trách chính
         </label>
-        <div className="grid grid-cols-5 gap-1.5">
+        <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
           {[1, 2, 3, 4, 5].map((grade) => {
             const isSelected = teacherGrade === grade;
             return (
               <button
                 key={grade}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => {
                   sound.playPop();
                   setTeacherGrade(grade);
                 }}
                 className={`rounded-xl border-2 py-2.5 text-sm font-black transition-all ${
                   isSelected
-                    ? 'border-emerald-800 bg-emerald-800 text-white shadow-sm'
-                    : 'bg-slate-50/70 border-slate-200 text-slate-700 hover:border-emerald-200'
+                    ? 'border-amber-500 bg-amber-400 text-amber-950 shadow-sm'
+                    : 'bg-slate-50/70 border-slate-200 text-slate-700 hover:border-amber-300'
                 }`}
               >
                 Lớp {grade}
@@ -125,7 +126,7 @@ export const TeacherRegisterForm: React.FC = () => {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-2xl bg-emerald-800 px-6 py-3.5 text-sm font-black text-white shadow-md transition-all hover:bg-emerald-900 hover:shadow-lg active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+        className="kid-button-primary w-full py-3.5 sm:text-base"
       >
         {loading ? 'Đang tạo tài khoản...' : 'Tạo tài khoản'}
       </button>
@@ -152,7 +153,7 @@ export const TeacherRegisterForm: React.FC = () => {
           Đã có tài khoản?{' '}
           <Link
             href="/login?role=teacher"
-            className="text-emerald-700 hover:text-emerald-800 font-black underline underline-offset-2"
+            className="text-amber-800 hover:text-amber-950 font-black underline underline-offset-2"
           >
             Đăng nhập
           </Link>

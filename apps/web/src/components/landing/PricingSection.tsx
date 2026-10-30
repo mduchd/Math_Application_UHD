@@ -49,7 +49,7 @@ export const PricingSection: React.FC = () => {
         'Mở khóa toàn bộ bài học từ Lớp 1 đến Lớp 5',
         'Gia sư AI DeepSeek phân tích năng lực & ra đề thích ứng',
         'Không giới hạn bài tập & mini-game mỗi ngày',
-        'Mở khóa toàn bộ tủ đồ trang phục Cú Vàng',
+        'Mở khóa toàn bộ tủ đồ trang phục Cú Bi',
         'Báo cáo tiến độ chi tiết gửi định kỳ cho ba mẹ',
         'Huy hiệu Trạng Nguyên danh dự trên Bảng Vàng',
       ],

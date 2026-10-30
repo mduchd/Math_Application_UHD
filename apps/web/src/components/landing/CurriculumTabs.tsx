@@ -144,7 +144,7 @@ export const CurriculumTabs: React.FC = () => {
               onClick={() => handleSelectGrade(item.grade)}
               className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl font-black text-xs sm:text-sm font-display transition-all border-2 ${
                 selectedGrade === item.grade
-                  ? 'bg-amber-400 text-amber-950 border-amber-500 shadow-tactile-yellow scale-105'
+                  ? 'bg-[#B8DDF2] text-slate-900 border-[#76ACC9] shadow-tactile-blue scale-105'
                   : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50'
               }`}
             >
@@ -169,7 +169,7 @@ export const CurriculumTabs: React.FC = () => {
             {/* Header info */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/70 pb-4">
               <div>
-                <span className="inline-block px-3 py-1 bg-amber-200 text-amber-950 rounded-full text-xs font-black mb-1">
+                <span className="inline-block px-3 py-1 bg-amber-200 text-slate-900 rounded-full text-xs font-black mb-1">
                   Khối {currentGradeData.label} • Độ tuổi: {currentGradeData.age}
                 </span>
                 <p className="text-slate-700 font-bold text-sm sm:text-base">
@@ -230,7 +230,7 @@ export const CurriculumTabs: React.FC = () => {
                   sound.playPop();
                   router.push(`/assessment?grade=${currentGradeData.grade}`);
                 }}
-                className="font-black font-display text-amber-950 text-xs sm:text-sm"
+                className="font-black font-display text-slate-900 text-xs sm:text-sm"
               >
                 <span>Làm Khảo Sát Năng Lực {currentGradeData.label}</span>
                 <ArrowRight className="w-4 h-4 ml-1" />

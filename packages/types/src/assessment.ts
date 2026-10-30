@@ -54,4 +54,25 @@ export interface AILearningPlan {
   areasToImprove: string[];
   weeklyMilestones: WeeklyMilestone[];
   createdAt: string;
+  source?: 'AI' | 'TEMPLATE' | 'LEGACY';
+}
+
+export interface AssessmentReview {
+  questionId: string;
+  questionText: string;
+  selectedOptionId?: string;
+  selectedOptionText?: string;
+  correctOptionId: string;
+  correctOptionText?: string;
+  isCorrect: boolean;
+  explanation: string;
+}
+
+export interface AssessmentHistoryItem {
+  id: string;
+  score: number;
+  proficiencyLevel: ProficiencyLevel;
+  completedAt: string;
+  review: AssessmentReview[];
+  learningPlan: AILearningPlan | null;
 }

@@ -11,6 +11,7 @@ import { MascotOwl } from '@/components/kid/MascotOwl';
 import { TactileButton } from '@/components/kid/TactileButton';
 import { sound } from '@/lib/sound';
 import { gentleSpring, listItemVariants, staggerContainerVariants } from '@/lib/motion';
+import { useSubmitAssessment } from '@/features/assessment/hooks/useSubmitAssessment';
 
 interface Question {
   id: string;
@@ -84,6 +85,7 @@ export default function AssessmentPage() {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
+  const { save, saving, error: saveError } = useSubmitAssessment();
 
   const currentQ = mockQuestions[currentIdx];
 
@@ -112,8 +114,11 @@ export default function AssessmentPage() {
   }, [currentIdx]);
 
   const handleSubmit = useCallback(async () => {
+    if (saving) return;
+    const result = await save(selectedAnswers);
+    if (result === 'error') return;
     setIsSubmitted(true);
-    setShowRegisterModal(true);
+    setShowRegisterModal(result === 'register');
     sound.playCelebration();
     if (!shouldReduceMotion) {
       try {
@@ -127,7 +132,7 @@ export default function AssessmentPage() {
         console.warn('Không thể phát hiệu ứng chúc mừng', error);
       }
     }
-  }, [shouldReduceMotion]);
+  }, [shouldReduceMotion, save, selectedAnswers, saving]);
 
   // Hỗ trợ phím tắt A, B, C, D (hoặc 1, 2, 3, 4) và Enter/Arrow
   useEffect(() => {
@@ -370,7 +375,7 @@ export default function AssessmentPage() {
                 variant="yellow"
                 size="md"
                 onClick={handleNext}
-                disabled={!selectedAnswers[currentQ.id]}
+                disabled={!selectedAnswers[currentQ.id] || saving}
               >
                 <span>Câu tiếp theo</span>
                 <ArrowRight className="w-4 h-4" />
@@ -380,13 +385,14 @@ export default function AssessmentPage() {
                 variant="green"
                 size="md"
                 onClick={handleSubmit}
-                disabled={!selectedAnswers[currentQ.id]}
+                disabled={!selectedAnswers[currentQ.id] || saving}
               >
                 <Sparkles className="w-4 h-4" />
-                <span>Nộp bài & Xem kết quả</span>
+                <span>{saving ? 'Đang lưu bài...' : 'Nộp bài & Xem kết quả'}</span>
               </TactileButton>
             )}
           </div>
+          {saveError && <p role="alert" className="text-sm font-bold text-rose-800">{saveError}</p>}
         </m.div>
       ) : (
         /* MÀN HÌNH KẾT QUẢ & XEM LẠI ĐÁP ÁN */
@@ -518,7 +524,6 @@ export default function AssessmentPage() {
         score={score}
         level={level}
         submissionData={{
-          score,
           answers: selectedAnswers,
         }}
         onClose={() => setShowRegisterModal(false)}

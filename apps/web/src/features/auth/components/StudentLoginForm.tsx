@@ -123,13 +123,13 @@ export const StudentLoginForm: React.FC<StudentLoginFormProps> = ({ redirectPath
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-2xl border-2 border-amber-500 bg-amber-400 px-6 py-3.5 text-sm font-black text-amber-950 shadow-tactile-yellow transition-all hover:bg-amber-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+        className="kid-button-primary w-full py-3.5 sm:text-base"
       >
         {loading ? 'Đang đăng nhập...' : 'Vào học'}
       </button>
 
       {/* Or Divider */}
-      <div className="relative my-4">
+      <div className="auth-divider relative my-4">
         <div className="absolute inset-0 flex items-center">
           <div className="w-full border-t border-slate-200" />
         </div>
@@ -149,17 +149,17 @@ export const StudentLoginForm: React.FC<StudentLoginFormProps> = ({ redirectPath
         type="button"
         disabled={loading || guestLoading}
         onClick={handleGuestLogin}
-        className="mx-auto text-sm font-extrabold text-amber-800 underline underline-offset-4 transition-colors hover:text-amber-950 disabled:cursor-not-allowed disabled:opacity-60"
+        className="auth-guest-link mx-auto text-sm font-extrabold text-amber-800 underline underline-offset-4 transition-colors hover:text-amber-950 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {guestLoading ? 'Đang chuẩn bị...' : 'Dùng thử không cần tài khoản'}
       </button>
 
       {/* Footer Switcher */}
-      <div className="text-center pt-2 space-y-1.5">
+      <div className="auth-form-footer space-y-1.5 pt-2 text-center">
         <p className="text-sm font-bold text-slate-700">
           Chưa có tài khoản?{' '}
           <Link
-            href="/register?role=student"
+            href={redirectPath ? `/register?role=student&redirect=${encodeURIComponent(redirectPath)}` : '/register?role=student'}
             className="text-amber-800 hover:text-amber-950 font-black underline underline-offset-2"
           >
             Tạo tài khoản

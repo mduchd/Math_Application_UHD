@@ -91,7 +91,7 @@ export const InteractiveQuizDemo: React.FC = () => {
           particleCount: 80,
           spread: 70,
           origin: { y: 0.65 },
-          colors: ['#FFCA28', '#22C55E', '#38BDF8', '#AB47BC', '#FF5252'],
+          colors: ['#B8DDF2', '#22C55E', '#38BDF8', '#AB47BC', '#FF5252'],
         });
       } catch {
         // Canvas effects are optional; success feedback remains available without them.
@@ -156,7 +156,7 @@ export const InteractiveQuizDemo: React.FC = () => {
   const isCorrect = selectedAnswer?.isCorrect;
 
   return (
-    <section id="hoc-thu" className="bg-[#fcfbf8] py-16 md:py-24">
+    <section id="hoc-thu" className="scroll-mt-24 bg-kid-cream py-16 md:py-24">
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
           <h2 className="font-display text-2xl font-black tracking-tight text-slate-800 sm:text-3xl md:text-4xl">
@@ -167,7 +167,7 @@ export const InteractiveQuizDemo: React.FC = () => {
           </p>
         </div>
 
-        <div className="mx-auto max-w-3xl rounded-3xl border border-[#e8e3d9] bg-white p-4 shadow-[0_16px_40px_rgb(42_37_28_/_0.08)] sm:p-8">
+        <div className="mx-auto max-w-3xl kid-surface p-4 sm:p-8">
           <div
             className="mx-auto mb-8 flex w-full max-w-md items-center gap-1 rounded-xl bg-stone-100 p-1"
             role="group"
@@ -286,7 +286,7 @@ export const InteractiveQuizDemo: React.FC = () => {
                   type="button"
                   disabled={!selectedOption}
                   onClick={handleCheckAnswer}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-amber-400 px-5 py-2.5 font-display text-sm font-black text-amber-950 transition-colors hover:bg-amber-300 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 sm:w-auto"
+                  className="kid-button-primary w-full sm:w-auto"
                 >
                   Kiểm tra đáp án
                 </button>
@@ -295,7 +295,7 @@ export const InteractiveQuizDemo: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-extrabold text-slate-800 transition-colors hover:bg-slate-50"
+                    className="kid-button-secondary"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     Làm lại
@@ -306,7 +306,7 @@ export const InteractiveQuizDemo: React.FC = () => {
                       sound.playPop();
                       router.push('/assessment');
                     }}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 font-display text-sm font-black text-amber-950 transition-colors hover:bg-amber-300"
+                    className="kid-button-primary"
                   >
                     Làm khảo sát đầy đủ
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

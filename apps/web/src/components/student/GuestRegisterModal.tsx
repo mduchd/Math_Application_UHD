@@ -23,7 +23,7 @@ interface GuestRegisterModalProps {
   open: boolean;
   score: number;
   level: 'BASIC' | 'APPLIED' | 'ADVANCED';
-  submissionData: any;
+  submissionData: { answers: Record<string, string> };
   onClose: () => void;
 }
 
@@ -65,7 +65,7 @@ export const GuestRegisterModal: React.FC<GuestRegisterModalProps> = ({
       const user = authRes.user;
 
       const answersMap: Record<string, string> = submissionData.answers || {};
-      const { gradeResult, learningPlan } = await submitAssessment(user.id, answersMap);
+      const { gradeResult, learningPlan } = await submitAssessment(answersMap);
 
       setUser(user);
       setSubmission({
@@ -75,8 +75,8 @@ export const GuestRegisterModal: React.FC<GuestRegisterModalProps> = ({
         correctAnswersCount: gradeResult.correctCount,
         score: gradeResult.score,
         proficiencyLevel: gradeResult.proficiencyLevel,
-        answers: submissionData.answers || [],
-        questionsReview: submissionData.questionsReview || [],
+        answers: gradeResult.review.map((answer) => ({ questionId: answer.questionId, selectedOptionId: answer.selectedOptionId ?? '', isCorrect: answer.isCorrect })),
+        questionsReview: [],
         completedAt: gradeResult.completedAt,
       });
       setPlan(learningPlan);
@@ -114,7 +114,7 @@ export const GuestRegisterModal: React.FC<GuestRegisterModalProps> = ({
       // Prepare answers map
       const answersMap: Record<string, string> = submissionData.answers || {};
 
-      const { gradeResult, learningPlan } = await submitAssessment(user.id, answersMap);
+      const { gradeResult, learningPlan } = await submitAssessment(answersMap);
 
       setUser(user);
       setSubmission({
@@ -124,8 +124,8 @@ export const GuestRegisterModal: React.FC<GuestRegisterModalProps> = ({
         correctAnswersCount: gradeResult.correctCount,
         score: gradeResult.score,
         proficiencyLevel: gradeResult.proficiencyLevel,
-        answers: submissionData.answers || [],
-        questionsReview: submissionData.questionsReview || [],
+        answers: gradeResult.review.map((answer) => ({ questionId: answer.questionId, selectedOptionId: answer.selectedOptionId ?? '', isCorrect: answer.isCorrect })),
+        questionsReview: [],
         completedAt: gradeResult.completedAt,
       });
       setPlan(learningPlan);

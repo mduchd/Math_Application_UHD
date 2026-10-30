@@ -26,6 +26,7 @@ import {
   seedDemoClass,
 } from '@/lib/api';
 import { sound } from '@/lib/sound';
+import { useClassRealtime } from '@/features/classroom/hooks/useClassRealtime';
 
 interface PendingRequestItem {
   id: string; // member id
@@ -85,6 +86,8 @@ export default function TeacherClassesPage() {
   useEffect(() => {
     fetchClassesAndRequests();
   }, []);
+
+  useClassRealtime(classes.map((classroom) => `class_${classroom.id}`), 'student_join_request', () => { void fetchClassesAndRequests(); });
 
   const handleSeedDemo = async () => {
     sound.playPop();

@@ -16,7 +16,7 @@ interface TactileButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'>
 }
 
 export const TactileButton: React.FC<TactileButtonProps> = ({
-  variant = 'yellow',
+  variant = 'blue',
   size = 'md',
   playSound = true,
   isLoading = false,
@@ -47,9 +47,9 @@ export const TactileButton: React.FC<TactileButtonProps> = ({
   }[variant];
 
   const sizeClass = {
-    sm: 'px-3.5 py-1.5 text-xs rounded-xl',
-    md: 'px-5 py-2.5 text-sm md:text-base rounded-2xl',
-    lg: 'px-7 py-3.5 text-base md:text-lg rounded-3xl',
+    sm: 'min-h-11 px-3.5 py-2 text-sm rounded-xl',
+    md: 'min-h-11 px-5 py-2.5 text-sm md:text-base rounded-2xl',
+    lg: 'min-h-11 px-7 py-3.5 text-base md:text-lg rounded-2xl',
   }[size];
 
   return (

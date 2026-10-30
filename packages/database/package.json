@@ -5,8 +5,9 @@
   "scripts": {
     "build": "prisma generate",
     "generate": "prisma generate",
-    "push": "prisma db push --accept-data-loss",
+    "push": "prisma db push",
     "migrate": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
     "studio": "prisma studio",
     "lint": "eslint index.ts",
     "typecheck": "tsc --noEmit"

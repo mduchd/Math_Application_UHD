@@ -34,11 +34,13 @@ export class AIPlannerService {
       areasToImprove: string[];
       weeklyMilestones: WeeklyMilestone[];
     } | null = null;
+    let source: 'AI' | 'TEMPLATE' = 'TEMPLATE';
 
     if (apiKey && apiKey !== 'your-deepseek-api-key-here') {
       try {
         this.logger.log(`Connecting to DeepSeek AI to personalize learning plan for student ${studentId}...`);
         planData = await this.callDeepSeek(level, score, detailedReview, studentInfo);
+        source = 'AI';
       } catch (error) {
         this.logger.warn(`DeepSeek API call failed or timed out. Falling back to educational smart rules template: ${error}`);
       }
@@ -58,11 +60,11 @@ export class AIPlannerService {
         studentId,
         submissionId,
         level,
-        weeklyMilestones: planData.weeklyMilestones as unknown as Prisma.InputJsonValue,
+        weeklyMilestones: { ...planData, source } as unknown as Prisma.InputJsonValue,
       },
       update: {
         level,
-        weeklyMilestones: planData.weeklyMilestones as unknown as Prisma.InputJsonValue,
+        weeklyMilestones: { ...planData, source } as unknown as Prisma.InputJsonValue,
       },
     });
 
@@ -76,6 +78,7 @@ export class AIPlannerService {
       areasToImprove: planData.areasToImprove,
       weeklyMilestones: planData.weeklyMilestones,
       createdAt: savedPlan.createdAt.toISOString(),
+      source,
     };
   }
 

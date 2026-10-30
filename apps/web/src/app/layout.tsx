@@ -25,12 +25,8 @@ export const metadata: Metadata = {
   title: 'Toán Vui | Nền Tảng Học Toán Tiểu Học Thông Minh Tích Hợp AI',
   description: 'Hệ thống học toán vui nhộn, khảo sát đánh giá năng lực tư duy toán học dành cho học sinh tiểu học Lớp 1 - 5',
   icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-    ],
-    apple: [{ url: '/apple-touch-icon.png' }],
+    icon: [{ url: '/assets/mascot/owl-pastel-64.png', sizes: '64x64', type: 'image/png' }],
+    apple: [{ url: '/assets/mascot/owl-pastel-180.png', sizes: '180x180', type: 'image/png' }],
   },
   manifest: '/manifest.json',
 };

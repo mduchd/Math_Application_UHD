@@ -1,10 +1,16 @@
 import { Injectable } from '@nestjs/common';
-import { NotFoundException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { prisma } from '../../database/prisma';
 import { ProficiencyLevel } from '@kid-elearning/types';
 
 @Injectable()
 export class AssessmentService {
+  async getStudentInfo(studentId: string) {
+    return prisma.user.findUnique({
+      where: { id: studentId },
+      select: { fullName: true, gradeLevel: true, avatarMascot: true },
+    });
+  }
   /**
    * Phân loại 3 mức độ dựa theo số điểm bài test
    */
@@ -87,6 +93,12 @@ export class AssessmentService {
    */
   async gradeAssessment(submissionDto: { studentId: string; answers: Record<string, string> }) {
     const questions = this.getDiagnosticQuestions();
+    const validAnswers = questions.every((question) =>
+      question.options.some((option) => option.id === submissionDto.answers[question.id]),
+    );
+    if (!validAnswers || Object.keys(submissionDto.answers).length !== questions.length) {
+      throw new BadRequestException('Hãy trả lời đầy đủ các câu hỏi trước khi nộp bài.');
+    }
     let correctCount = 0;
 
     const detailedAnswers = questions.map((q) => {
@@ -98,7 +110,9 @@ export class AssessmentService {
         questionId: q.id,
         questionText: q.questionText,
         selectedOptionId,
+        selectedOptionText: q.options.find((option) => option.id === selectedOptionId)?.text,
         correctOptionId: q.correctOptionId,
+        correctOptionText: q.options.find((option) => option.id === q.correctOptionId)?.text,
         isCorrect,
         explanation: q.explanation,
       };

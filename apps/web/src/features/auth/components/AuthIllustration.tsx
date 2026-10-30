@@ -18,7 +18,7 @@ export const AuthIllustration: React.FC = () => {
         <defs>
           <linearGradient id="deskGrad" x1="50" y1="200" x2="370" y2="210" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#FFF8E1" />
+            <stop offset="100%" stopColor="#F0F8FC" />
           </linearGradient>
 
           <linearGradient id="legGrad" x1="0" y1="0" x2="0" y2="1">
@@ -72,7 +72,7 @@ export const AuthIllustration: React.FC = () => {
         </g>
 
         {/* 4. Desk Surface */}
-        <rect x="40" y="200" width="340" height="15" rx="7" fill="url(#deskGrad)" stroke="#FDE68A" strokeWidth="2" filter="url(#shadowFilter)" />
+        <rect x="40" y="200" width="340" height="15" rx="7" fill="url(#deskGrad)" stroke="#C9E5F2" strokeWidth="2" filter="url(#shadowFilter)" />
 
         {/* 5. CÚ BI (MASCOT OWL) SITTING AT THE DESK */}
         <g id="mascot-owl" transform="translate(210, 155)">
@@ -105,14 +105,14 @@ export const AuthIllustration: React.FC = () => {
           </g>
 
           {/* Belly Patch with Specks */}
-          <ellipse cx="0" cy="10" rx="30" ry="26" fill="#FFF8E1" />
-          <path d="M-8 4 Q0 8 8 4" stroke="#FFE082" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M-12 14 Q0 18 12 14" stroke="#FFE082" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M-6 24 Q0 28 6 24" stroke="#FFE082" strokeWidth="2.5" strokeLinecap="round" />
+          <ellipse cx="0" cy="10" rx="30" ry="26" fill="#F0F8FC" />
+          <path d="M-8 4 Q0 8 8 4" stroke="#D9EDF7" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M-12 14 Q0 18 12 14" stroke="#D9EDF7" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M-6 24 Q0 28 6 24" stroke="#D9EDF7" strokeWidth="2.5" strokeLinecap="round" />
 
           {/* Big Owl Eyes & Background Discs */}
-          <ellipse cx="-17" cy="-16" rx="17" ry="17" fill="#FFFFFF" stroke="#FFE082" strokeWidth="2" />
-          <ellipse cx="17" cy="-16" rx="17" ry="17" fill="#FFFFFF" stroke="#FFE082" strokeWidth="2" />
+          <ellipse cx="-17" cy="-16" rx="17" ry="17" fill="#FFFFFF" stroke="#D9EDF7" strokeWidth="2" />
+          <ellipse cx="17" cy="-16" rx="17" ry="17" fill="#FFFFFF" stroke="#D9EDF7" strokeWidth="2" />
 
           {/* Big Friendly Brown Pupils */}
           <circle cx="-16" cy="-16" r="9" fill="#3E2723" />
@@ -139,9 +139,9 @@ export const AuthIllustration: React.FC = () => {
           <polygon points="0,-58 38,-46 0,-36 -38,-46" fill="url(#capGrad)" />
           <path d="M-24,-42 L-24,-31 C-24,-24 24,-24 24,-31 L24,-42" fill="#0284C7" />
           {/* Cap Button & Golden Tassel */}
-          <circle cx="0,-46" r="3" fill="#FFD54F" />
-          <path d="M0,-46 C10,-45 20,-38 22,-28" stroke="#FFD54F" strokeWidth="2.5" fill="none" />
-          <rect x="20" y="-29" width="4" height="6" rx="1" fill="#FFC107" />
+          <circle cx="0,-46" r="3" fill="#C9E5F2" />
+          <path d="M0,-46 C10,-45 20,-38 22,-28" stroke="#C9E5F2" strokeWidth="2.5" fill="none" />
+          <rect x="20" y="-29" width="4" height="6" rx="1" fill="#91C5E2" />
         </g>
 
         {/* 6. Desktop Computer on Desk (Left side) */}
@@ -154,12 +154,12 @@ export const AuthIllustration: React.FC = () => {
           {/* Screen Content */}
           <rect x="4" y="4" width="72" height="54" rx="5" fill="url(#innerScreen)" />
           {/* Math graph & stars on screen */}
-          <circle cx="40" cy="24" r="10" fill="#FBBF24" />
+          <circle cx="40" cy="24" r="10" fill="#91C5E2" />
           <text x="35" y="28" fill="#78350F" fontSize="11" fontWeight="bold">1+1</text>
           {/* Bar chart lines */}
           <line x1="14" y1="48" x2="66" y2="48" stroke="#FFFFFF" strokeWidth="2" strokeOpacity="0.6" strokeLinecap="round" />
           <rect x="18" y="38" width="6" height="10" rx="1.5" fill="#FFFFFF" fillOpacity="0.9" />
-          <rect x="28" y="30" width="6" height="18" rx="1.5" fill="#FDE047" />
+          <rect x="28" y="30" width="6" height="18" rx="1.5" fill="#B8DDF2" />
           <rect x="48" y="35" width="6" height="13" rx="1.5" fill="#FFFFFF" fillOpacity="0.9" />
           <rect x="58" y="26" width="6" height="22" rx="1.5" fill="#4ADE80" />
         </g>
@@ -176,7 +176,7 @@ export const AuthIllustration: React.FC = () => {
         </g>
 
         {/* 8. Sticky notes & books on the desk */}
-        <rect x="150" y="204" width="14" height="12" rx="1" fill="#FEF08A" stroke="#FDE047" strokeWidth="1" transform="rotate(8 150 204)" />
+        <rect x="150" y="204" width="14" height="12" rx="1" fill="#FEF08A" stroke="#B8DDF2" strokeWidth="1" transform="rotate(8 150 204)" />
         <rect x="245" y="205" width="16" height="10" rx="1" fill="#BBF7D0" stroke="#86EFAC" strokeWidth="1" transform="rotate(-6 245 205)" />
       </svg>
     </div>

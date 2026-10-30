@@ -2,6 +2,7 @@
   "name": "@kid-elearning/api",
   "version": "1.0.0",
   "scripts": {
+    "prestart:dev": "npm run build --prefix ../../packages/types",
     "build": "nest build",
     "start": "nest start",
     "start:dev": "nest start --watch",

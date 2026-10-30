@@ -50,8 +50,76 @@ model User {
   createdClasses  Classroom[]        @relation("TeacherClasses")
   classMemberships ClassroomMember[]
   libraryItems    LibraryItem[]
+  gameProgress    GameProgress[]
+  gameAttempts    GameAttempt[]
+  gamificationProfile GamificationProfile?
 
   @@map("users")
+}
+
+model GameProgress {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mapId         String
+  completedGate Int      @default(0)
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, mapId])
+  @@map("game_progress")
+}
+
+model GameAttempt {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mapId         String
+  gateId        Int
+  difficulty    String
+  missedIndexes Json
+  completedAt   DateTime @default(now())
+
+  @@index([userId, completedAt])
+  @@map("game_attempts")
+}
+
+model GamificationProfile {
+  id               String       @id @default(uuid())
+  userId           String       @unique
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  experience       Int          @default(0)
+  stars            Int          @default(0)
+  currentStreak    Int          @default(0)
+  longestStreak    Int          @default(0)
+  lastActiveDay    String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  badges           UserBadge[]
+  rewards          UserReward[]
+
+  @@map("gamification_profiles")
+}
+
+model UserBadge {
+  id          String                @id @default(uuid())
+  profileId   String
+  profile     GamificationProfile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  badgeId     String
+  earnedAt    DateTime              @default(now())
+
+  @@unique([profileId, badgeId])
+  @@map("user_badges")
+}
+
+model UserReward {
+  id          String                @id @default(uuid())
+  profileId   String
+  profile     GamificationProfile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  rewardId    String
+  claimedAt   DateTime              @default(now())
+
+  @@unique([profileId, rewardId])
+  @@map("user_rewards")
 }
 
 model TestSubmission {

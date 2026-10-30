@@ -7,6 +7,7 @@ import { SocketModule } from './modules/socket/socket.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { UsersModule } from './modules/users/users.module';
 import { HealthController } from './health.controller';
+import { GamesModule } from './modules/games/games.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { HealthController } from './health.controller';
     LibraryModule,
     StorageModule,
     UsersModule,
+    GamesModule,
   ],
   controllers: [HealthController],
 })

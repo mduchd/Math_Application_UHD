@@ -59,7 +59,7 @@ export const CurvedSidebar: React.FC<CurvedSidebarProps> = ({
 
   return (
     <aside
-      className={`relative shrink-0 flex flex-col justify-between transition-all duration-300 select-none bg-amber-400 dark:bg-[#261805] rounded-[32px] z-30 ${
+      className={`relative shrink-0 flex flex-col justify-between transition-all duration-300 select-none bg-[#B8DDF2] dark:bg-[#261805] rounded-[32px] z-30 ${
         isCollapsed ? 'w-20' : 'w-70'
       } ${className}`}
     >
