@@ -105,11 +105,11 @@ export class AIPlannerService {
     const mascot = studentInfo?.avatarMascot || 'Cú Bi';
 
     const systemPrompt = `Bạn là Cú Bi Thông Thái - linh vật thông minh và chuyên gia giáo dục tiểu học tại nền tảng Trường Học Vui Vẻ (kid-elearning).
-Nhiệm vụ của bạn là phân tích bài kiểm tra năng lực của học sinh tiểu học (lớp ${grade}) và lập một kế hoạch học tập cá nhân hóa 3 tuần vô cùng vui vẻ, sinh động, dễ thương và bổ ích.
+Nhiệm vụ của bạn là phân tích bài khảo sát Toán của học sinh tiểu học (lớp ${grade}) và lập một kế hoạch học tập cá nhân hóa 3 tuần vô cùng vui vẻ, sinh động, dễ thương và bổ ích.
 
 YÊU CẦU BẮT BUỘC:
 1. Giọng văn: Thân thiện, khích lệ, dùng từ ngữ phù hợp với học sinh tiểu học (ví dụ: "chúng mình", "bé", "thám hiểm", "ngôi sao", "chinh phục").
-2. Phân tích cụ thể những câu bé làm đúng (khen ngợi) và những câu bé làm sai (chỉ ra cách khắc phục nhẹ nhàng).
+2. Chỉ đề xuất nội dung, bài học và trò chơi thuộc môn Toán tiểu học. Phân tích cụ thể những câu bé làm đúng (khen ngợi) và những câu bé làm sai (chỉ ra cách khắc phục nhẹ nhàng).
 3. ĐẦU RA PHẢI LÀ MỘT OBJECT JSON HỢP LỆ THEO SCHEMA SAU (không chứa markdown backticks ngoài JSON):
 {
   "summary": "Đoạn văn ngắn 2-3 câu nhận xét ấm áp, động viên bé",
@@ -235,7 +235,7 @@ Hãy tạo kế hoạch học tập 3 tuần cá nhân hóa dạng JSON cho bé:
     if (level === 'BASIC') {
       return {
         summary: `Bé đạt cấp độ ${levelVietnamese} (${score}/100 điểm). Bạn Cú Bi thấy bé rất cẩn thận! Chúng mình sẽ cùng nhau ôn lại các phép tính có nhớ và phân tích đề bài để tự tin bứt phá nhé! 🌟`,
-        strengths: ['Có ý thức hoàn thành bài kiểm tra cẩn thận', 'Nhận diện tình huống kỹ năng sống rất tốt'],
+        strengths: ['Có ý thức hoàn thành bài khảo sát Toán cẩn thận'],
         areasToImprove: ['Rèn luyện kỹ năng tính toán có nhớ phạm vi 100', 'Tập tóm tắt từ khóa trong đề toán có lời văn'],
         weeklyMilestones: [
           {
@@ -243,7 +243,7 @@ Hãy tạo kế hoạch học tập 3 tuần cá nhân hóa dạng JSON cho bé:
             title: 'Tuần 1: Thám hiểm phép cộng, trừ có nhớ',
             focusArea: 'Tính toán cơ bản và số tròn chục',
             recommendedLessons: ['Bài 1: Phép cộng có nhớ trong phạm vi 100', 'Bài 2: Tính nhanh các số tròn chục'],
-            recommendedGames: ['Ong vàng chăm chỉ nhặt chữ', 'Nối phép tính đúng'],
+            recommendedGames: ['Ong vàng tìm số', 'Nối phép tính đúng'],
             dailyPracticeMinutes: 15,
           },
           {
@@ -266,7 +266,7 @@ Hãy tạo kế hoạch học tập 3 tuần cá nhân hóa dạng JSON cho bé:
       };
     } else if (level === 'APPLIED') {
       return {
-        summary: `Chúc mừng bé đạt cấp độ ${levelVietnamese} (${score}/100 điểm)! Nền tảng của bé rất vững vàng. Cú Bi sẽ cùng bé chinh phục các bài toán 2 bước tính và kỹ năng tư duy phản biện nhé! 🚀`,
+        summary: `Chúc mừng bé đạt cấp độ ${levelVietnamese} (${score}/100 điểm)! Nền tảng của bé rất vững vàng. Cú Bi sẽ cùng bé chinh phục các bài toán hai bước tính và cách kiểm tra kết quả nhé! 🚀`,
         strengths: ['Khả năng tính toán nhanh và chuẩn xác', 'Nắm chắc kiến thức trọng tâm bài học'],
         areasToImprove: ['Giải toán đố logic nhiều bước', 'Ứng dụng tính toán vào tình huống đời sống'],
         weeklyMilestones: [
@@ -280,9 +280,9 @@ Hãy tạo kế hoạch học tập 3 tuần cá nhân hóa dạng JSON cho bé:
           },
           {
             week: 2,
-            title: 'Tuần 2: Ứng dụng toán vào đời sống & Kỹ năng chi tiêu',
-            focusArea: 'Kỹ năng sống & Quản lý chi tiêu',
-            recommendedLessons: ['Bài 7: Em làm quen với tiền Việt Nam', 'Bài 8: Xử lý tình huống khi gặp sự cố'],
+            title: 'Tuần 2: Tính tiền mua đồ',
+            focusArea: 'Bài toán về tiền Việt Nam',
+            recommendedLessons: ['Bài 7: Em làm quen với tiền Việt Nam', 'Bài 8: Tính tổng số tiền và tiền thừa'],
             recommendedGames: ['Đi siêu thị thông thái'],
             dailyPracticeMinutes: 20,
           },
@@ -300,7 +300,7 @@ Hãy tạo kế hoạch học tập 3 tuần cá nhân hóa dạng JSON cho bé:
       return {
         summary: `Quá xuất sắc! Bé đạt mức độ ${levelVietnamese} (${score}/100 điểm) - danh hiệu Trạng Nguyên Nhí! Cú Bi sẽ mở khóa các bài toán mở rộng quy luật và thử thách sáng tạo đỉnh cao cho bé! 👑`,
         strengths: ['Tư duy logic sắc bén vượt trội', 'Khả năng quan sát quy luật và hình học xuất sắc'],
-        areasToImprove: ['Tối ưu hóa các cách giải ngắn gọn nhất', 'Học cách diễn đạt lập luận mạch lạc cho bạn bè'],
+        areasToImprove: ['Tối ưu hóa các cách giải ngắn gọn nhất', 'Trình bày các bước giải Toán rõ ràng'],
         weeklyMilestones: [
           {
             week: 1,
@@ -312,17 +312,17 @@ Hãy tạo kế hoạch học tập 3 tuần cá nhân hóa dạng JSON cho bé:
           },
           {
             week: 2,
-            title: 'Tuần 2: Rèn luyện kỹ năng lãnh đạo & Thuyết trình',
-            focusArea: 'Kỹ năng sống lãnh đạo và làm việc nhóm',
-            recommendedLessons: ['Bài 11: Kỹ năng thuyết trình trước đám đông', 'Bài 12: Giúp đỡ bạn bè cùng tiến bộ'],
-            recommendedGames: ['Trọng tài tí hon'],
+            title: 'Tuần 2: Chinh phục bài toán hình học',
+            focusArea: 'Chu vi và diện tích hình ghép',
+            recommendedLessons: ['Bài 11: Chia hình ghép thành các hình chữ nhật', 'Bài 12: Tính chu vi và diện tích hình ghép'],
+            recommendedGames: ['Thử thách xếp hình'],
             dailyPracticeMinutes: 25,
           },
           {
             week: 3,
             title: 'Tuần 3: Dự án sáng tạo nhí & Vươn tới Trạng Nguyên',
             focusArea: 'Tư duy sáng tạo và giải quyết vấn đề',
-            recommendedLessons: ['Bài 13: Lập luận cho đáp án sáng tạo', 'Bài 14: Chia sẻ bí kíp học vui'],
+            recommendedLessons: ['Bài 13: Lập luận cho đáp án sáng tạo', 'Bài 14: Thử nhiều cách giải cho cùng một bài toán'],
             recommendedGames: ['Đấu trường Trạng Nguyên nhí'],
             dailyPracticeMinutes: 25,
           },

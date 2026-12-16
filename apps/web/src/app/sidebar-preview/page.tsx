@@ -9,7 +9,6 @@ import {
   BookOpen,
   GraduationCap,
   Gamepad2,
-  HeartHandshake,
   Sparkles,
   BarChart3,
   Search,
@@ -59,12 +58,6 @@ const demoNavItems: SidebarNavItem[] = [
     label: 'Trò chơi trí tuệ',
     icon: Gamepad2,
     badge: { text: 'HOT 🔥', variant: 'rose' },
-  },
-  {
-    href: '#life-skills',
-    label: 'Kỹ năng sống',
-    icon: HeartHandshake,
-    badge: { text: '+50 ⭐', variant: 'amber' },
   },
 ];
 

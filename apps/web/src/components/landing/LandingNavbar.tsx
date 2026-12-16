@@ -55,7 +55,6 @@ export const LandingNavbar: React.FC = () => {
     { label: 'Chương trình', href: '#chuong-trinh' },
     { label: 'Khám phá', href: '#kham-pha' },
     { label: 'Dành cho Thầy Cô', href: '#thay-co' },
-    { label: 'Bản máy tính', href: '#tai-app' },
     { label: 'Hỏi đáp', href: '#hoi-dap' },
   ];
 
@@ -64,7 +63,7 @@ export const LandingNavbar: React.FC = () => {
     setMobileMenuOpen(false);
     const element = document.querySelector(href);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: prefersReducedMotion ? 'instant' : 'smooth' });
     }
   };
 
@@ -133,40 +132,15 @@ export const LandingNavbar: React.FC = () => {
 
             {/* Ở desktop, nhóm category luôn căn theo tâm navbar thay vì chạy theo logo. */}
             <nav aria-label="Điều hướng chính" className="hidden items-center justify-self-center lg:flex">
-              <button
-                onClick={() => handleNavClick('#chuong-trinh')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
-              >
-                Chương trình
-              </button>
-
-              <button
-                onClick={() => handleNavClick('#kham-pha')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
-              >
-                Khám phá
-              </button>
-
-              <button
-                onClick={() => handleNavClick('#thay-co')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
-              >
-                Dành cho Thầy Cô
-              </button>
-
-              <button
-                onClick={() => handleNavClick('#tai-app')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
-              >
-                Bản máy tính
-              </button>
-
-              <button
-                onClick={() => handleNavClick('#hoi-dap')}
-                className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
-              >
-                Hỏi đáp
-              </button>
+              {navLinks.map((item) => (
+                <button
+                  key={item.href}
+                  onClick={() => handleNavClick(item.href)}
+                  className="shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-extrabold text-slate-800 transition-colors hover:bg-amber-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 xl:px-3"
+                >
+                  {item.label}
+                </button>
+              ))}
             </nav>
 
             {/* BÊN PHẢI: Nút Đăng nhập + Mobile hamburger button */}
@@ -175,7 +149,7 @@ export const LandingNavbar: React.FC = () => {
               <Link
                 href="/login"
                 onClick={() => sound.playPop()}
-                className="flex h-10 items-center justify-center rounded-xl border border-[#76ACC9] bg-[#B8DDF2] px-3.5 text-sm font-black text-slate-900 shadow-[0_4px_10px_rgba(245,158,11,0.22)] transition-colors hover:bg-[#D9EDF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 sm:px-4"
+                className="flex min-h-11 items-center justify-center rounded-xl border border-[#76ACC9] bg-[#B8DDF2] px-3.5 text-sm font-black text-slate-900 shadow-[0_4px_10px_rgba(245,158,11,0.22)] hover:bg-[#D9EDF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 motion-safe:transition-colors sm:px-4"
               >
                 <span>Đăng nhập</span>
               </Link>
@@ -186,7 +160,7 @@ export const LandingNavbar: React.FC = () => {
                   sound.playPop();
                   setMobileMenuOpen(!mobileMenuOpen);
                 }}
-                className="rounded-xl p-2 text-slate-900 transition-colors hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 lg:hidden"
+                className="rounded-xl p-3 text-slate-900 hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 motion-safe:transition-colors lg:hidden"
                 aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -203,8 +177,8 @@ export const LandingNavbar: React.FC = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="fixed left-3 right-3 top-[5.5rem] z-50 space-y-4 rounded-3xl border-2 border-amber-300 bg-white/98 p-5 shadow-2xl backdrop-blur-xl lg:hidden sm:left-5 sm:right-5"
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+            className="fixed left-3 right-3 top-[5.5rem] z-50 max-h-[calc(100dvh-6.25rem)] space-y-4 overflow-y-auto overscroll-contain rounded-3xl border-2 border-amber-300 bg-white/98 p-5 shadow-2xl backdrop-blur-xl lg:hidden sm:left-5 sm:right-5"
           >
             <div className="flex items-center justify-between pb-3 border-b border-amber-100">
               <span className="text-xs font-black uppercase tracking-wider text-amber-900">

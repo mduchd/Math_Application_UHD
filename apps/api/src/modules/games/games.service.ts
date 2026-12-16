@@ -92,17 +92,35 @@ export class GamesService {
       });
       if (gateId > progress.completedGate + 1)
         throw new ForbiddenException('Hãy hoàn thành cửa trước nhé.');
-      const isNewGate = gateId > progress.completedGate;
-      if (isNewGate) {
-        await tx.gameProgress.updateMany({
+      // Chỉ request thực sự chuyển được cửa sang "đã xong" mới được cộng thưởng;
+      // `progress` đọc ở trên có thể đã cũ nếu một request khác chạy cùng lúc.
+      let isNewGate = false;
+      if (gateId > progress.completedGate) {
+        const { count } = await tx.gameProgress.updateMany({
           where: { userId, mapId, completedGate: gateId - 1 },
           data: { completedGate: gateId },
         });
+        isNewGate = count === 1;
       }
-      if (!existing)
-        await tx.gameAttempt.create({
-          data: { id: attemptId, userId, mapId, gateId, difficulty, missedIndexes },
+      if (!existing) {
+        const { count } = await tx.gameAttempt.createMany({
+          data: [{ id: attemptId, userId, mapId, gateId, difficulty, missedIndexes }],
+          skipDuplicates: true,
         });
+        if (count === 0) {
+          const duplicate = attemptId
+            ? await tx.gameAttempt.findUnique({ where: { id: attemptId } })
+            : null;
+          if (
+            !duplicate ||
+            duplicate.userId !== userId ||
+            duplicate.mapId !== mapId ||
+            duplicate.gateId !== gateId ||
+            duplicate.difficulty !== difficulty
+          )
+            throw new ForbiddenException('Lượt chơi không hợp lệ.');
+        }
+      }
       const saved = await tx.gameProgress.findUniqueOrThrow({
         where: { userId_mapId: { userId, mapId } },
       });

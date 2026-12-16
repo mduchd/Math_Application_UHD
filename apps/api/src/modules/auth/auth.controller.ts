@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Ip,
   Post,
   UseGuards,
 } from '@nestjs/common';
@@ -62,8 +63,8 @@ export class AuthController {
 
   @HttpCode(HttpStatus.OK)
   @Post('login/student')
-  async loginStudent(@Body() dto: LoginStudentDto) {
-    return this.authService.loginStudent(dto);
+  async loginStudent(@Body() dto: LoginStudentDto, @Ip() ip: string) {
+    return this.authService.loginStudent(dto, ip);
   }
 
   @UseGuards(JwtAuthGuard)

@@ -1,5 +1,6 @@
 export * from './user';
 export * from './assessment';
+export * from './diagnostic-questions';
 export * from './teacher-student';
 export * from './games';
 export * from './classroom';

@@ -5,9 +5,7 @@ import { BentoFeatures } from '@/components/landing/BentoFeatures';
 import { CurriculumTabs } from '@/components/landing/CurriculumTabs';
 import { TeacherSection } from '@/components/landing/TeacherSection';
 import { GamificationRanks } from '@/components/landing/GamificationRanks';
-import { TestimonialsStats } from '@/components/landing/TestimonialsStats';
 import { PricingSection } from '@/components/landing/PricingSection';
-import { AppDownloadSection } from '@/components/landing/AppDownloadSection';
 import { FaqAccordion } from '@/components/landing/FaqAccordion';
 import { LandingFooter } from '@/components/landing/LandingFooter';
 import { LandingBackToTop } from '@/components/landing/LandingBackToTop';
@@ -34,7 +32,7 @@ export default function HomePage() {
       {/* 3. Interactive Quiz Demo (0-Click Trial with Audio & Confetti) */}
       <InteractiveQuizDemo />
 
-      {/* 4. 4 Pillars Bento Grid (Math, Life Skills, AI, Gamification) */}
+      {/* 4. Tính năng học Toán */}
       <BentoFeatures />
 
       {/* 5. Grade Curriculum Tabs (Lớp 1 - 5) */}
@@ -46,25 +44,19 @@ export default function HomePage() {
       {/* 7. Gamification Ranks & Mascot Dressing */}
       <GamificationRanks />
 
-      {/* 8. Social Proof: Testimonials & Stats Counter */}
-      <TestimonialsStats />
-
-      {/* 9. Gói đăng ký — tạm ẩn khỏi trang chủ */}
+      {/* 8. Gói đăng ký — tạm ẩn khỏi trang chủ */}
       {showPricingSection && <PricingSection />}
 
-      {/* 10. Multi-Platform Mobile & Tablet App Download Section */}
-      <AppDownloadSection />
-
-      {/* 11. Interactive FAQ Accordion */}
+      {/* 9. Interactive FAQ Accordion */}
       <FaqAccordion />
 
-      {/* 12. Final Call To Action & Footer */}
+      {/* 10. Final Call To Action & Footer */}
       <LandingFooter />
 
-      {/* 13. Floating Back To Top Button */}
+      {/* 11. Floating Back To Top Button */}
       <LandingBackToTop />
 
-      {/* 14. Interactive Mascot AI Chatbot with Fullscreen Mode */}
+      {/* 12. Interactive Mascot AI Chatbot with Fullscreen Mode */}
       <LandingAIChatbot />
     </main>
   );

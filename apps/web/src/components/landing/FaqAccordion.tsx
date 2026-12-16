@@ -16,7 +16,7 @@ const FAQS: FaqItem[] = [
     id: 'faq-1',
     question: 'Bé học lớp 1 mới học đánh vần có tự sử dụng được không?',
     answer:
-      'Hoàn toàn được! Nền tảng tích hợp sẵn nút loa giọng đọc audio chuẩn tiếng Việt truyền cảm cho tất cả các câu hỏi, bài tập và tình huống kỹ năng sống. Các bé chỉ cần bấm nút Loa là có thể nghe Cú Bi đọc đề bài chậm rãi, rõ ràng.',
+      'Hoàn toàn được! Nền tảng tích hợp sẵn nút loa giọng đọc audio chuẩn tiếng Việt truyền cảm cho các câu hỏi và bài tập Toán. Các bé chỉ cần bấm nút Loa là có thể nghe Cú Bi đọc đề bài chậm rãi, rõ ràng.',
   },
   {
     id: 'faq-2',
@@ -53,7 +53,7 @@ export const FaqAccordion: React.FC = () => {
   };
 
   return (
-    <section id="hoi-dap" className="py-16 md:py-24 bg-kid-cream relative overflow-hidden">
+    <section id="hoi-dap" className="scroll-mt-6 py-16 md:scroll-mt-0 md:py-24 bg-kid-cream relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center space-y-3 max-w-2xl mx-auto mb-12">

@@ -1,5 +1,8 @@
 import { UserRole } from './user';
 
+export const MATH_LIBRARY_SUBJECT = 'Toán học';
+export const MATH_LIBRARY_SUBJECTS = [MATH_LIBRARY_SUBJECT, 'Toán'];
+
 export type VisibilityState = 'PUBLIC' | 'PRIVATE';
 export type LibraryItemType = 'EXERCISE' | 'QUIZ' | 'FLASHCARD';
 

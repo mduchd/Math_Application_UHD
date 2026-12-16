@@ -23,7 +23,7 @@ export const PricingSection: React.FC = () => {
       description: 'Trải nghiệm phương pháp học vui tương tác và khảo sát năng lực ban đầu.',
       features: [
         'Khảo sát năng lực đầu vào miễn phí',
-        'Tối đa 5 bài tập Toán & Kỹ năng mỗi ngày',
+        'Tối đa 5 bài tập Toán mỗi ngày',
         'Kho 3 mini-game rèn luyện cơ bản',
         '100% không quảng cáo gây xao nhãng',
         'Hỗ trợ giọng đọc audio câu hỏi',

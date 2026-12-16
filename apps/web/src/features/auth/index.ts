@@ -4,7 +4,3 @@ export * from './components/AuthHeroBanner';
 export * from './components/AuthIllustration';
 export * from './components/RoleSwitcher';
 export * from './components/InputField';
-export * from './components/StudentLoginForm';
-export * from './components/TeacherLoginForm';
-export * from './components/StudentRegisterForm';
-export * from './components/TeacherRegisterForm';

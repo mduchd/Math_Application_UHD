@@ -3,9 +3,10 @@
 import React from 'react';
 import Link from 'next/link';
 import { m } from 'framer-motion';
-import { Star, Search, LogOut, LogIn } from 'lucide-react';
+import { Star, Search } from 'lucide-react';
 import { sound } from '@/lib/sound';
 import { AppLogo } from '@/components/kid/AppLogo';
+import { AccountExitButton } from '@/components/auth/AccountExitButton';
 import type { User } from '@/stores/useAppStore';
 
 interface StudentTopHeaderProps {
@@ -26,12 +27,12 @@ export const StudentTopHeader: React.FC<StudentTopHeaderProps> = ({
   };
 
   return (
-    <header className="h-16 px-4 md:px-8 flex items-center justify-between border-b border-amber-200/40 dark:border-slate-800/60 bg-kid-cream/95 dark:bg-[#0B1120]/95 backdrop-blur-md sticky top-0 z-10 transition-colors">
+    <header className="h-16 px-3 lg:px-8 flex items-center justify-between gap-2 border-b border-amber-200/40 dark:border-slate-800/60 bg-kid-cream/95 dark:bg-[#0B1120]/95 backdrop-blur-md sticky top-0 z-10 motion-safe:transition-colors">
       {/* Left: Mobile Brand & Search Bar */}
       <div className="flex min-w-0 items-center gap-4 flex-1 max-w-xl">
         {/* Visible only on mobile when sidebar is hidden */}
         <div className="md:hidden flex items-center gap-2">
-          <Link href="/" onClick={handleNavClick}>
+          <Link href="/" onClick={handleNavClick} className="inline-flex size-11 items-center justify-center rounded-xl">
             <AppLogo size="xs" variant="icon" />
           </Link>
         </div>
@@ -50,7 +51,7 @@ export const StudentTopHeader: React.FC<StudentTopHeaderProps> = ({
       {/* Right: Gamification Badges & Student Avatar */}
       <div className="flex min-w-0 items-center gap-2 md:gap-3">
         {/* Star Badge */}
-        <div className="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-600/50 px-3 py-1.5 rounded-2xl shadow-xs">
+        <div className="flex shrink-0 items-center gap-1 bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-600/50 px-2 py-1.5 rounded-2xl shadow-xs">
           <m.span
             className="inline-flex"
             animate={{ rotate: [0, 10, -8, 0], scale: [1, 1.12, 1] }}
@@ -58,13 +59,13 @@ export const StudentTopHeader: React.FC<StudentTopHeaderProps> = ({
           >
             <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
           </m.span>
-          <span className="font-black font-display text-xs md:text-sm text-amber-900 dark:text-amber-200">
+          <span className="whitespace-nowrap font-black font-display text-sm text-amber-900 dark:text-amber-200">
             {stars} Sao
           </span>
         </div>
 
         {/* Grade Level Badge */}
-        <span className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 rounded-2xl text-xs font-black border-2 border-sky-200 dark:border-sky-700/50">
+        <span className="hidden lg:inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-3 py-1.5 bg-sky-50 dark:bg-sky-950/40 text-slate-900 dark:text-sky-300 rounded-2xl text-sm font-black border-2 border-sky-200 dark:border-sky-700/50">
           {gradeText}
         </span>
 
@@ -80,44 +81,30 @@ export const StudentTopHeader: React.FC<StudentTopHeaderProps> = ({
             >
               <span className="text-lg md:text-xl">{currentUser.avatarMascot || '🐰'}</span>
               <span
-                className={`font-extrabold text-xs md:text-sm max-w-[55px] sm:max-w-[110px] truncate ${
+                className={`hidden min-[360px]:inline font-extrabold text-sm max-w-[55px] sm:max-w-[110px] truncate ${
                   currentUser.isGuest
                     ? 'text-amber-950 dark:text-amber-200'
                     : 'text-emerald-900 dark:text-emerald-200'
                 }`}
               >
-                {currentUser.fullName}
+                {currentUser.isGuest ? 'Khách' : currentUser.fullName}
               </span>
-              {currentUser.isGuest && (
-                <span className="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-amber-400 text-amber-950 border border-amber-500 shrink-0">
-                  Khách
-                </span>
-              )}
             </div>
-            <button
-              onClick={onLogout}
-              title="Đăng xuất"
-              aria-label="Đăng xuất"
-              type="button"
-              className="flex size-11 shrink-0 items-center justify-center rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-rose-300 hover:bg-rose-50 text-slate-600 dark:text-slate-300 hover:text-rose-600 transition-colors"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+            <AccountExitButton onClick={onLogout} isGuest={currentUser.isGuest} />
           </div>
         ) : (
           <div className="flex items-center gap-2">
             <Link
               href="/login?role=student"
               onClick={handleNavClick}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-2xl text-xs font-black border-2 border-slate-200 dark:border-slate-700 hover:border-amber-400 bg-white dark:bg-slate-800 text-slate-700 dark:text-white transition-colors"
+              className="flex min-h-11 shrink-0 items-center whitespace-nowrap px-2.5 rounded-xl text-sm font-extrabold border border-slate-300 dark:border-slate-700 hover:border-amber-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white motion-safe:transition-colors"
             >
-              <LogIn className="w-3.5 h-3.5" />
-              <span>Đăng nhập</span>
+              Đăng nhập
             </Link>
             <Link
               href="/assessment"
               onClick={handleNavClick}
-              className="flex items-center gap-1.5 bg-amber-400 text-amber-950 px-3.5 py-1.5 rounded-2xl text-xs font-black border-2 border-amber-500 shadow-tactile-yellow active:translate-y-1 active:shadow-none transition-transform"
+              className="flex min-h-11 shrink-0 items-center whitespace-nowrap bg-amber-400 text-amber-950 px-2.5 rounded-xl text-sm font-extrabold border-2 border-amber-500 hover:bg-amber-300 motion-safe:transition-colors"
             >
               <span>Khảo sát</span>
             </Link>

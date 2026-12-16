@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: appear 160ms ease-out;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

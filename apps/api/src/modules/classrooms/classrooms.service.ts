@@ -309,49 +309,51 @@ export class ClassroomsService {
     const avgScore =
       totalSubmissions > 0
         ? Math.round(submissions.reduce((acc, s) => acc + s.score, 0) / totalSubmissions)
-        : totalStudents > 0
-          ? 78
-          : 0;
+        : null;
+
+    // Mỗi học sinh được xếp nhóm một lần, theo bài mới nhất (submissions đã sắp xếp giảm dần).
+    const latestByStudent = new Map<string, (typeof submissions)[number]>();
+    for (const s of submissions) {
+      if (!latestByStudent.has(s.studentId)) latestByStudent.set(s.studentId, s);
+    }
 
     let basicCount = 0;
     let appliedCount = 0;
     let advancedCount = 0;
 
-    for (const s of submissions) {
+    for (const s of Array.from(latestByStudent.values())) {
       if (s.proficiencyLevel === 'BASIC' || s.score < 50) basicCount++;
       else if (s.proficiencyLevel === 'APPLIED' || s.score <= 80) appliedCount++;
       else advancedCount++;
     }
 
-    // Nếu là lớp mẫu vừa tạo chưa kịp nộp, tính tỉ lệ demo hợp lý
-    const effectiveTotal = totalSubmissions > 0 ? totalSubmissions : totalStudents > 0 ? totalStudents : 1;
-    const basicPercent = totalSubmissions > 0 ? Math.round((basicCount / effectiveTotal) * 100) : 15;
-    const appliedPercent = totalSubmissions > 0 ? Math.round((appliedCount / effectiveTotal) * 100) : 55;
-    const advancedPercent = totalSubmissions > 0 ? Math.round((advancedCount / effectiveTotal) * 100) : 30;
+    const assessedStudents = latestByStudent.size;
+    const percentOf = (count: number, total: number) =>
+      total > 0 ? Math.round((count / total) * 100) : 0;
 
     return {
       totalClasses,
       totalStudents,
       totalSubmissions,
-      avgScore: avgScore || 78,
-      completionRate: totalStudents > 0 ? 92 : 0,
+      avgScore,
+      completionRate: percentOf(assessedStudents, totalStudents),
       levels: [
         {
           name: 'Cần cố gắng (Dưới 50đ)',
-          count: basicCount || (totalStudents > 0 ? 1 : 0),
-          percent: `${basicPercent}%`,
+          count: basicCount,
+          percent: `${percentOf(basicCount, assessedStudents)}%`,
           color: 'bg-rose-400',
         },
         {
           name: 'Hoàn thành (50 - 80đ)',
-          count: appliedCount || (totalStudents > 0 ? 3 : 0),
-          percent: `${appliedPercent}%`,
+          count: appliedCount,
+          percent: `${percentOf(appliedCount, assessedStudents)}%`,
           color: 'bg-sky-400',
         },
         {
           name: 'Hoàn thành tốt (Trên 80đ)',
-          count: advancedCount || (totalStudents > 0 ? 2 : 0),
-          percent: `${advancedPercent}%`,
+          count: advancedCount,
+          percent: `${percentOf(advancedCount, assessedStudents)}%`,
           color: 'bg-emerald-400',
         },
       ],
@@ -375,23 +377,20 @@ export class ClassroomsService {
       classroom = (await this.createClass(teacherId, demoClassName, 3)) as any;
     }
 
-    // Tạo các học sinh mẫu nếu chưa có
+    // Học sinh mẫu chỉ để hiển thị trên dashboard: không đặt PIN nên không ai đăng nhập được.
     const demoStudents = [
-      { username: `giahuy_${Date.now().toString().slice(-4)}`, fullName: 'Bé Nguyễn Gia Huy', pin: '1234', score: 90, level: 'ADVANCED' },
-      { username: `maianh_${Date.now().toString().slice(-4)}`, fullName: 'Bé Lê Mai Anh', pin: '1234', score: 75, level: 'APPLIED' },
-      { username: `baonam_${Date.now().toString().slice(-4)}`, fullName: 'Bé Trần Bảo Nam', pin: '1234', score: 60, level: 'APPLIED' },
+      { username: `giahuy_${Date.now().toString().slice(-4)}`, fullName: 'Bé Nguyễn Gia Huy', score: 90, level: 'ADVANCED' },
+      { username: `maianh_${Date.now().toString().slice(-4)}`, fullName: 'Bé Lê Mai Anh', score: 75, level: 'APPLIED' },
+      { username: `baonam_${Date.now().toString().slice(-4)}`, fullName: 'Bé Trần Bảo Nam', score: 60, level: 'APPLIED' },
     ];
 
-    const bcrypt = await import('bcryptjs');
     for (const ds of demoStudents) {
-      const pinHash = await bcrypt.hash(ds.pin, 10);
       const student = await prisma.user.create({
         data: {
           username: ds.username,
           fullName: ds.fullName,
           role: 'STUDENT',
           gradeLevel: 3,
-          pinHash,
         },
       });
 
@@ -414,7 +413,7 @@ export class ClassroomsService {
           questionsAndAnswers: {
             totalQuestions: 10,
             correctCount: Math.round((ds.score / 100) * 10),
-            summary: 'Bài khảo sát năng lực đầu vào môn Toán & Kỹ năng sống Lớp 3',
+            summary: 'Bài khảo sát năng lực đầu vào môn Toán lớp 3',
           },
         },
       });

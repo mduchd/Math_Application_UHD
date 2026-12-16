@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { DIAGNOSTIC_QUESTIONS } from '@kid-elearning/types';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { Sparkles, CheckCircle2, XCircle, ArrowRight, RotateCcw, BrainCircuit, Star, Volume2 } from 'lucide-react';
@@ -13,69 +14,13 @@ import { sound } from '@/lib/sound';
 import { gentleSpring, listItemVariants, staggerContainerVariants } from '@/lib/motion';
 import { useSubmitAssessment } from '@/features/assessment/hooks/useSubmitAssessment';
 
-interface Question {
-  id: string;
-  questionText: string;
-  audioPrompt: string;
-  options: { id: string; letter: string; text: string }[];
-  correctOptionId: string;
-  explanation: string;
-}
-
-const mockQuestions: Question[] = [
-  {
-    id: 'q1',
-    questionText: 'Tính nhẩm nhanh: 25 + 38 = ?',
-    audioPrompt: 'Hãy tính nhẩm: hai mươi lăm cộng ba mươi tám bằng bao nhiêu?',
-    options: [
-      { id: 'opt_a', letter: 'A', text: '53' },
-      { id: 'opt_b', letter: 'B', text: '63' },
-      { id: 'opt_c', letter: 'C', text: '62' },
-      { id: 'opt_d', letter: 'D', text: '73' },
-    ],
-    correctOptionId: 'opt_b',
-    explanation: 'Ta cộng hàng đơn vị trước: 5 + 8 = 13 (viết 3 nhớ 1). Sau đó 2 + 3 + 1 = 6. Kết quả chính xác là 63!',
-  },
-  {
-    id: 'q2',
-    questionText: 'Bạn Lan có 15 viên kẹo, cho Mai 4 viên và cho Hùng 3 viên. Hỏi Lan còn lại bao nhiêu viên kẹo?',
-    audioPrompt: 'Bạn Lan có 15 viên kẹo, cho Mai 4 viên và cho Hùng 3 viên. Hỏi Lan còn lại bao nhiêu viên kẹo?',
-    options: [
-      { id: 'opt_a', letter: 'A', text: '7 viên' },
-      { id: 'opt_b', letter: 'B', text: '8 viên' },
-      { id: 'opt_c', letter: 'C', text: '9 viên' },
-      { id: 'opt_d', letter: 'D', text: '10 viên' },
-    ],
-    correctOptionId: 'opt_b',
-    explanation: 'Tổng số kẹo Lan đã cho bạn là: 4 + 3 = 7 (viên). Số kẹo Lan còn lại là: 15 - 7 = 8 (viên).',
-  },
-  {
-    id: 'q3',
-    questionText: 'Trong giờ ra chơi ở sân trường, nếu em thấy bạn làm rơi đồ thì em nên làm gì?',
-    audioPrompt: 'Trong giờ ra chơi ở sân trường, nếu em thấy bạn làm rơi đồ thì em nên làm gì?',
-    options: [
-      { id: 'opt_a', letter: 'A', text: 'Cất vào cặp mang về nhà' },
-      { id: 'opt_b', letter: 'B', text: 'Nhặt lên và gửi thầy cô giáo hoặc ban giám hiệu' },
-      { id: 'opt_c', letter: 'C', text: 'Bỏ đi xem như không thấy' },
-      { id: 'opt_d', letter: 'D', text: 'Đem cho một bạn khác cùng lớp' },
-    ],
-    correctOptionId: 'opt_b',
-    explanation: 'Kỹ năng sống: Khi nhặt được của rơi, em cần gửi lại thầy cô hoặc phòng Đội để tìm và trả lại người đánh mất nhé!',
-  },
-  {
-    id: 'q4',
-    questionText: 'Tìm số tiếp theo trong quy luật dãy số: 2, 4, 8, 16, ...',
-    audioPrompt: 'Tìm số tiếp theo trong quy luật dãy số: 2, 4, 8, 16',
-    options: [
-      { id: 'opt_a', letter: 'A', text: '24' },
-      { id: 'opt_b', letter: 'B', text: '30' },
-      { id: 'opt_c', letter: 'C', text: '32' },
-      { id: 'opt_d', letter: 'D', text: '64' },
-    ],
-    correctOptionId: 'opt_c',
-    explanation: 'Quy luật nhân đôi: Mỗi số sau gấp 2 lần số liền trước. Ta có 16 x 2 = 32!',
-  },
-];
+const questions = DIAGNOSTIC_QUESTIONS.map((question) => ({
+  ...question,
+  options: question.options.map((option, index) => ({
+    ...option,
+    letter: String.fromCharCode(65 + index),
+  })),
+}));
 
 export default function AssessmentPage() {
   const router = useRouter();
@@ -87,7 +32,7 @@ export default function AssessmentPage() {
   const [showRegisterModal, setShowRegisterModal] = useState(false);
   const { save, saving, error: saveError } = useSubmitAssessment();
 
-  const currentQ = mockQuestions[currentIdx];
+  const currentQ = questions[currentIdx];
 
   const handleSelectOption = useCallback((optionId: string) => {
     sound.playPop();
@@ -99,7 +44,7 @@ export default function AssessmentPage() {
 
   const handleNext = useCallback(() => {
     sound.playPop();
-    if (currentIdx < mockQuestions.length - 1) {
+    if (currentIdx < questions.length - 1) {
       setDirection(1);
       setCurrentIdx((prev) => prev + 1);
     }
@@ -175,7 +120,7 @@ export default function AssessmentPage() {
       if (e.key === 'Enter' || e.key === 'ArrowRight') {
         if (selectedAnswers[currentQ.id]) {
           e.preventDefault();
-          if (currentIdx < mockQuestions.length - 1) {
+          if (currentIdx < questions.length - 1) {
             handleNext();
           } else {
             void handleSubmit();
@@ -210,13 +155,13 @@ export default function AssessmentPage() {
 
   // Tính điểm & Xếp loại
   let correctCount = 0;
-  mockQuestions.forEach((q) => {
+  questions.forEach((q) => {
     if (selectedAnswers[q.id] === q.correctOptionId) {
       correctCount++;
     }
   });
 
-  const score = Math.round((correctCount / mockQuestions.length) * 100);
+  const score = Math.round((correctCount / questions.length) * 100);
   const level: 'BASIC' | 'APPLIED' | 'ADVANCED' =
     score < 50 ? 'BASIC' : score <= 80 ? 'APPLIED' : 'ADVANCED';
 
@@ -228,13 +173,13 @@ export default function AssessmentPage() {
   ];
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6 pb-16 md:pb-28">
       {/* BANNER THÂN THIỆN CÓ LINH VẬT CÚ BI BÁC HỌC */}
       <div className="flex flex-col sm:flex-row items-center gap-5">
         <MascotOwl size="md" mood={isSubmitted ? 'celebrating' : 'thinking'} />
         <div className="text-center sm:text-left flex-1 space-y-1.5">
           <h1 className="font-display text-2xl md:text-3xl font-black text-slate-800 dark:text-white">
-            Khảo Sát Năng Lực Đầu Vào
+            Khảo sát Toán tiểu học
           </h1>
           <p className="text-slate-700 dark:text-slate-300 text-sm font-bold">
             Bé hãy tự tin chọn đáp án nhé! Cú Bi sẽ gợi ý kế hoạch học tập siêu vui phù hợp với bé.
@@ -247,9 +192,9 @@ export default function AssessmentPage() {
         /* MÀN HÌNH ĐANG LÀM BÀI */
         <m.div
           key={`question-${currentQ.id}`}
-          initial={shouldReduceMotion ? false : { opacity: 0, x: direction * 22 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, x: direction * 12 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={shouldReduceMotion ? undefined : { opacity: 0, x: direction * -16 }}
+          exit={shouldReduceMotion ? undefined : { opacity: 0, x: direction * -12 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white dark:bg-slate-900/90 rounded-4xl border-2 border-kid-border dark:border-slate-800 p-6 md:p-8 shadow-xs space-y-6"
         >
@@ -257,16 +202,16 @@ export default function AssessmentPage() {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs md:text-sm font-black text-slate-600 dark:text-slate-300">
               <span className="flex items-center gap-1.5 font-display text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full border border-amber-200 dark:border-amber-700/60">
-                ⭐ Thử thách {currentIdx + 1} / {mockQuestions.length}
+                ⭐ Thử thách {currentIdx + 1} / {questions.length}
               </span>
-              <AudioButton textToRead={currentQ.audioPrompt} />
+              <AudioButton textToRead={currentQ.audioPrompt ?? currentQ.questionText} />
             </div>
 
             <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3.5 p-0.5 border border-slate-200 dark:border-slate-700 overflow-hidden">
               <m.div
                 className="bg-amber-400 h-full rounded-full shadow-inner"
                 initial={false}
-                animate={{ width: `${((currentIdx + 1) / mockQuestions.length) * 100}%` }}
+                animate={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
                 transition={gentleSpring}
               />
             </div>
@@ -370,7 +315,7 @@ export default function AssessmentPage() {
               Quay lại
             </TactileButton>
 
-            {currentIdx < mockQuestions.length - 1 ? (
+            {currentIdx < questions.length - 1 ? (
               <TactileButton
                 variant="yellow"
                 size="md"
@@ -417,7 +362,7 @@ export default function AssessmentPage() {
             </h2>
             <p className="text-slate-600 dark:text-slate-300 text-base font-semibold">
               Bé đã trả lời đúng <strong className="text-emerald-600 dark:text-emerald-400 text-lg">{correctCount}</strong> trên tổng số{' '}
-              <strong className="text-slate-800 dark:text-white">{mockQuestions.length}</strong> câu hỏi.
+              <strong className="text-slate-800 dark:text-white">{questions.length}</strong> câu hỏi.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -440,12 +385,12 @@ export default function AssessmentPage() {
                 Xem Lại Lời Giải & Hướng Dẫn
               </h3>
               <span className="text-sm font-bold text-slate-700 dark:text-slate-300">
-                {correctCount}/{mockQuestions.length} câu đúng
+                {correctCount}/{questions.length} câu đúng
               </span>
             </div>
 
             <m.div variants={staggerContainerVariants} className="space-y-5">
-              {mockQuestions.map((q, qIndex) => {
+              {questions.map((q, qIndex) => {
                 const userAns = selectedAnswers[q.id];
                 const isCorrect = userAns === q.correctOptionId;
                 const userOpt = q.options.find((o) => o.id === userAns);

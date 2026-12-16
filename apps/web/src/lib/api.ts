@@ -72,6 +72,7 @@ export function setStoredAuth(token: string, user: User) {
   if (previousUser?.id !== user.id) {
     localStorage.removeItem('kid_submission');
     localStorage.removeItem('kid_plan');
+    localStorage.removeItem('kid_stars');
   }
   Cookies.set(TOKEN_KEY, token, { expires: 7, sameSite: 'lax' });
   Cookies.set('kid_user_role', user.role, { expires: 7, sameSite: 'lax' });
@@ -89,6 +90,7 @@ export function clearStoredAuth() {
   localStorage.removeItem(USER_KEY);
   localStorage.removeItem('kid_submission');
   localStorage.removeItem('kid_plan');
+  localStorage.removeItem('kid_stars');
 }
 
 export function getStoredUser(): User | null {
@@ -317,7 +319,7 @@ export async function getTeacherAnalytics(): Promise<{
   totalClasses: number;
   totalStudents: number;
   totalSubmissions: number;
-  avgScore: number;
+  avgScore: number | null;
   completionRate: number;
   levels: Array<{ name: string; count: number; percent: string; color: string }>;
   recentSubmissions: Array<{

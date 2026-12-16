@@ -33,8 +33,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  auth,
 }: {
   children: React.ReactNode;
+  auth: React.ReactNode;
 }) {
   return (
     <html lang="vi" suppressHydrationWarning className={`${inter.variable} ${plusJakartaSans.variable}`}>
@@ -42,7 +44,7 @@ export default function RootLayout({
         <ThemeScript />
       </head>
       <body className="min-h-screen font-body bg-kid-cream dark:bg-[#0B1120] text-kid-dark dark:text-slate-100 antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>{children}{auth}</MotionProvider>
       </body>
     </html>
   );

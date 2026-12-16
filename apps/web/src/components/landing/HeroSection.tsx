@@ -46,14 +46,11 @@ export const HeroSection: React.FC = () => {
           {/* Solidroad Big Chunky Typography Header - Owl Yellow Style */}
           <m.div variants={listItemVariants} className="space-y-4">
             <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-[1.12]">
-              Học Toán Thông Minh &amp; <br />
-              <span className="text-slate-900">
-                Luyện Kỹ Năng Sống Cùng Bé
-              </span>
+              Cùng Cú Bi học Toán tiểu học
             </h1>
 
             <p className="text-slate-800 text-base sm:text-lg md:text-xl font-bold leading-relaxed max-w-2xl mx-auto">
-              Đồng hành cùng Trợ lý Cú Bi thông thái: Cá nhân hóa lộ trình học, trực quan sinh động theo chuẩn Bộ GD&amp;ĐT, không áp lực và tràn ngập niềm vui!
+              Từ lớp 1 đến lớp 5, bé học Toán qua hình ảnh, trò chơi và bài tập vừa sức.
             </p>
           </m.div>
 

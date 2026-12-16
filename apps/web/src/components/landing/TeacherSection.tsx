@@ -70,7 +70,7 @@ export const TeacherSection: React.FC = () => {
                   Ngân Hàng Bài Tập 5 Khối
                 </h4>
                 <p className="text-slate-700 text-sm font-semibold leading-relaxed">
-                  Hàng ngàn bài tập trắc nghiệm và câu hỏi tình huống có sẵn, hoặc tự soạn đề bài riêng của lớp mình.
+                  Hàng ngàn bài tập trắc nghiệm Toán có sẵn, hoặc tự soạn đề bài riêng của lớp mình.
                 </p>
               </div>
 

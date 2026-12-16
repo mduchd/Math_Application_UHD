@@ -12,9 +12,9 @@ test('another user can only list public library items', async () => {
   prisma.libraryItem.findMany = async (args) => { query = args; return []; };
   try {
     await new LibraryService().getVisibleUserLibrary('author', 'other');
-    assert.deepEqual(query.where, { authorId: 'author', visibility: 'PUBLIC' });
+    assert.deepEqual(query.where, { authorId: 'author', visibility: 'PUBLIC', subject: { in: ['Toán học', 'Toán'] } });
     await new LibraryService().getVisibleUserLibrary('author', 'author');
-    assert.deepEqual(query.where, { authorId: 'author' });
+    assert.deepEqual(query.where, { authorId: 'author', subject: { in: ['Toán học', 'Toán'] } });
   } finally { prisma.libraryItem.findMany = original; }
 });
 

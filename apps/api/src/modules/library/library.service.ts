@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { prisma } from '../../database/prisma';
 import { Prisma } from '@prisma/client';
-import { LibraryItem, LibraryItemType } from '@kid-elearning/types';
+import { MATH_LIBRARY_SUBJECT, MATH_LIBRARY_SUBJECTS, type LibraryItem, type LibraryItemType } from '@kid-elearning/types';
 import { SaveLibraryItemDto } from './dto/save-library-item.dto';
 
 type ItemWithAuthor = Prisma.LibraryItemGetPayload<{ include: { author: { select: { fullName: true; role: true } } } }>;
@@ -33,7 +33,7 @@ export class LibraryService {
 
   async getUserLibrary(userId: string): Promise<LibraryItem[]> {
     const items = await prisma.libraryItem.findMany({
-      where: { authorId: userId },
+      where: { authorId: userId, subject: { in: MATH_LIBRARY_SUBJECTS } },
       include: {
         author: { select: { fullName: true, role: true } },
       },
@@ -46,7 +46,7 @@ export class LibraryService {
   async getVisibleUserLibrary(userId: string, currentUserId: string): Promise<LibraryItem[]> {
     if (userId === currentUserId) return this.getUserLibrary(userId);
     const items = await prisma.libraryItem.findMany({
-      where: { authorId: userId, visibility: 'PUBLIC' },
+      where: { authorId: userId, visibility: 'PUBLIC', subject: { in: MATH_LIBRARY_SUBJECTS } },
       include: { author: { select: { fullName: true, role: true } } },
       orderBy: { createdAt: 'desc' },
     });
@@ -55,7 +55,7 @@ export class LibraryService {
 
   async getPublicLibrary(): Promise<LibraryItem[]> {
     const items = await prisma.libraryItem.findMany({
-      where: { visibility: 'PUBLIC' },
+      where: { visibility: 'PUBLIC', subject: { in: MATH_LIBRARY_SUBJECTS } },
       include: {
         author: { select: { fullName: true, role: true } },
       },
@@ -74,7 +74,7 @@ export class LibraryService {
       data: {
         authorId: userId,
         title: dto.title.trim(),
-        subject: dto.subject,
+        subject: MATH_LIBRARY_SUBJECT,
         visibility: dto.visibility || 'PRIVATE',
         itemType: dto.itemType || 'EXERCISE',
         quizContent: dto.content as unknown as Prisma.InputJsonValue,
@@ -90,8 +90,8 @@ export class LibraryService {
   async updateItem(itemId: string, userId: string, dto: SaveLibraryItemDto): Promise<LibraryItem> {
     this.validateCorrectAnswers(dto);
     const updated = await prisma.libraryItem.updateMany({
-      where: { id: itemId, authorId: userId },
-      data: { title: dto.title.trim(), subject: dto.subject.trim(), visibility: dto.visibility,
+      where: { id: itemId, authorId: userId, subject: { in: MATH_LIBRARY_SUBJECTS } },
+      data: { title: dto.title.trim(), subject: MATH_LIBRARY_SUBJECT, visibility: dto.visibility,
         itemType: dto.itemType, quizContent: dto.content as unknown as Prisma.InputJsonValue },
     });
     if (!updated.count) throw new NotFoundException('Không tìm thấy bài tập hoặc bạn không có quyền sửa!');
@@ -110,11 +110,11 @@ export class LibraryService {
   }
 
   async toggleVisibility(itemId: string, userId: string): Promise<LibraryItem> {
-    const item = await prisma.libraryItem.findUnique({
-      where: { id: itemId },
+    const item = await prisma.libraryItem.findFirst({
+      where: { id: itemId, authorId: userId, subject: { in: MATH_LIBRARY_SUBJECTS } },
     });
 
-    if (!item || item.authorId !== userId) {
+    if (!item) {
       throw new NotFoundException('Không tìm thấy bài tập hoặc bạn không có quyền sửa!');
     }
 

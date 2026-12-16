@@ -7,6 +7,7 @@ import { SocketModule } from './modules/socket/socket.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { UsersModule } from './modules/users/users.module';
 import { HealthController } from './health.controller';
+import { HealthService } from './health.service';
 import { GamesModule } from './modules/games/games.module';
 
 @Module({
@@ -21,5 +22,6 @@ import { GamesModule } from './modules/games/games.module';
     GamesModule,
   ],
   controllers: [HealthController],
+  providers: [HealthService],
 })
 export class AppModule {}

@@ -1,11 +1,13 @@
 import { NextResponse } from 'next/server';
+import { clientIp, tryReserveAiCall } from '@/features/ai-tutor/server/chat-rate-limit';
+import {
+  InvalidChatRequestError,
+  parseChatRequest,
+} from '@/features/ai-tutor/server/chat-request';
 
 export const dynamic = 'force-dynamic';
 
-interface ChatMessage {
-  role: 'user' | 'assistant' | 'system';
-  content: string;
-}
+const AI_TIMEOUT_MS = 15_000;
 
 // Built-in intelligent pedagogical response generator when DeepSeek API is unconfigured or unavailable
 function getPedagogicalResponse(userText: string): string {
@@ -16,7 +18,7 @@ function getPedagogicalResponse(userText: string): string {
     text.includes('toán') ||
     text.includes('+') ||
     text.includes('-') ||
-    text.includes('x') ||
+    /\d\s*[x×]\s*\d/.test(text) ||
     text.includes('*') ||
     text.includes(':') ||
     text.includes('/') ||
@@ -36,7 +38,7 @@ function getPedagogicalResponse(userText: string): string {
     }
 
     // Multiplication match like "7 x 8" or "6 * 9"
-    const mulMatch = text.match(/(\d+)\s*[\*xX]\s*(\d+)/);
+    const mulMatch = text.match(/(\d+)\s*[*x×]\s*(\d+)/);
     if (mulMatch) {
       const a = parseInt(mulMatch[1], 10);
       const b = parseInt(mulMatch[2], 10);
@@ -102,29 +104,7 @@ function getPedagogicalResponse(userText: string): string {
     return `🦉 **Cú Bi rất sẵn lòng cùng bé chinh phục môn Toán!**\n\nTại Toán Vui, các bài toán từ Lớp 1 đến Lớp 5 đều được minh họa bằng hình ảnh que tính, bánh pizza phân số và sơ đồ đoạn thẳng sinh động:\n- **Lớp 1 - 2:** Phép cộng trừ trong phạm vi 100, bảng cửu chương trực quan.\n- **Lớp 3:** Phép nhân chia 3 chữ số, hình học & tính chu vi.\n- **Lớp 4 - 5:** Phân số, số thập phân, tỉ số phần trăm và toán chuyển động.\n\n👉 Bé có thể thử làm bài khảo sát 3 phút tại mục **"Khảo Sát Khởi Động"** để Cú Bi tặng bé ngay 50 Sao Vàng đầu tiên nhé!`;
   }
 
-  // 2. Life Skills & Safety for Kids
-  if (
-    text.includes('người lạ') ||
-    text.includes('kỹ năng') ||
-    text.includes('đuối nước') ||
-    text.includes('cháy') ||
-    text.includes('đi lạc') ||
-    text.includes('an toàn') ||
-    text.includes('cho kẹo') ||
-    text.includes('xâm hại')
-  ) {
-    if (text.includes('người lạ') || text.includes('cho kẹo') || text.includes('rủ')) {
-      return `🛡️ **Quy tắc Vàng ứng phó người lạ từ Cú Bi:**\n\n1. **Khoanh tay từ chối lễ phép:** "Dạ cháu cảm ơn nhưng ba mẹ cháu dặn không được nhận quà của người lạ ạ!" 🙅‍♂️\n2. **Giữ khoảng cách an toàn:** Lùi xa ít nhất 2 bước chân (khoảng 1.5 mét) khỏi tầm tay người lạ.\n3. **Không bao giờ đi theo:** Dù người lạ nói là "bạn của bố mẹ" hay "nhờ tìm thú cưng".\n4. **Kêu cứu hoặc chạy về phía người lớn tin cậy:** Chạy nhanh vào cửa hàng, bảo vệ trường, hoặc nơi có chú công an!\n\n🌟 Bé nhớ thật kỹ để luôn an toàn nhé! Cú Bi luôn tự hào về sự thông minh của bé!`;
-    }
-
-    if (text.includes('đuối nước') || text.includes('nước') || text.includes('bơi')) {
-      return `🌊 **4 Nguyên Tắc Phòng Tránh Đuối Nước:**\n\n1. Tuyệt đối không đến gần ao, hồ, sông, suối khi không có người lớn đi kèm.\n2. Khi đi thuyền, cano hoặc tắm biển bắt buộc phải mặc áo phao cài dây chuẩn chỉnh.\n3. Nếu thấy bạn bị ngã xuống nước: **CẤM NHẢY XUỐNG CỨU**, hãy hô to cầu cứu và ném cành cây, can nhựa hoặc phao cho bạn bám.\n4. Khởi động kỹ và tuân thủ nội quy trước khi xuống hồ bơi.`;
-    }
-
-    return `🛡️ **Chuyên đề Kỹ Năng Sống Tiểu Học:**\n\nCú Bi có cả một kho tàng các tình huống mô phỏng 3D giúp bé luyện phản xạ:\n- **Quy tắc 5 ngón tay** bảo vệ thân thể an toàn.\n- **Kỹ năng thoát hiểm** khi có báo cháy hoặc chập điện.\n- **An toàn giao thông:** Đội mũ bảo hiểm chuẩn và sang đường đúng vạch.\n\nBé hãy vào mục **Kỹ Năng Sống** để cùng Cú Bi chơi thử thách tình huống nhé!`;
-  }
-
-  // 3. Platform Guide, PIN code, Test, Teachers
+  // 2. Platform Guide, PIN code, Test, Teachers
   if (
     text.includes('mã pin') ||
     text.includes('pin') ||
@@ -150,69 +130,60 @@ function getPedagogicalResponse(userText: string): string {
     return `⭐ **Tham Gia Học Thử & Nhận Sao Vàng:**\n\n- Nền tảng mở **học thử 100% miễn phí (0đ)** cho tất cả học sinh tiểu học.\n- Làm bài khảo sát đánh giá năng lực chỉ mất 3 phút với âm thanh vui tươi, đồ họa bắt mắt.\n- Hoàn thành bài là nhận ngay **50 Sao Vàng** để mở khóa mũ nón, cánh bay và kính thần đồng cho Cú Bi!\n\nBé bấm vào nút **"Bé Khám Phá Ngay (0đ)"** trên màn hình để bắt đầu chuyến phiêu lưu ngay nhé! 🚀`;
   }
 
-  // 4. Friendly Greetings
+  // 3. Friendly Greetings
   if (
     text.includes('chào') ||
-    text.includes('hi') ||
-    text.includes('hello') ||
+    /\b(?:hi|hello)\b/.test(text) ||
     text.includes('ơi') ||
     text.includes('bạn là ai') ||
     text.includes('cú vàng')
   ) {
-    return `🦉 **Xin chào bạn nhỏ và quý phụ huynh!**\n\nMình là **Cú Bi Thông Thái** - gia sư AI đồng hành cùng học sinh tiểu học Việt Nam. Mình có thể giúp bạn:\n\n1. 🧮 **Giải đáp và gợi ý toán tiểu học** (Lớp 1 đến Lớp 5)\n2. 🛡️ **Tư vấn kỹ năng sống & an toàn cho trẻ**\n3. 🎒 **Hướng dẫn tham gia khảo sát nhận Sao Vàng**\n4. 👩‍🏫 **Hỗ trợ Thầy Cô tạo lớp học và cấp mã PIN**\n\nBạn muốn Cú Bi giúp điều gì hôm nay nào? 😊`;
+    return `🦉 **Xin chào bạn nhỏ và quý phụ huynh!**\n\nMình là **Cú Bi Thông Thái** - gia sư Toán tiểu học. Mình có thể giúp bạn:\n\n1. 🧮 **Giải đáp và gợi ý toán tiểu học** (Lớp 1 đến Lớp 5)\n2. 🎒 **Hướng dẫn tham gia khảo sát nhận Sao Vàng**\n3. 👩‍🏫 **Hỗ trợ Thầy Cô tạo lớp học và cấp mã PIN**\n\nBạn muốn Cú Bi giúp điều gì hôm nay nào? 😊`;
   }
 
-  // 5. Default Encouraging AI Response
-  return `🦉 **Cú Bi đã lắng nghe câu hỏi của bạn!**\n\n"${userText}" là một câu hỏi rất hay. Để Cú Bi hỗ trợ tốt nhất, bạn có thể:\n- Hỏi Cú Bi một bài toán cụ thể (Ví dụ: *"15 + 28 bằng mấy?"* hoặc *"Cách tính chu vi hình chữ nhật"*)\n- Hỏi về mẹo an toàn (Ví dụ: *"Làm gì khi gặp người lạ cho quà?"*)\n- Hoặc trải nghiệm trực tiếp bài khảo sát tương tác ở ngay mục **"Học Thử AI"** trên trang này nhé!\n\nCú Bi luôn sẵn sàng đồng hành cùng bạn! ⭐`;
+  return `🦉 Cú Bi có thể cùng bé giải Toán từ lớp 1 đến lớp 5! Bé thử gửi một bài Toán như “15 + 28 bằng bao nhiêu?” hoặc “Tính chu vi hình chữ nhật thế nào?” nhé!`;
 }
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const messages: ChatMessage[] = body.messages || [];
-    const studentContext = body.studentContext || {};
-    const gradeLevel = studentContext.gradeLevel ? `Lớp ${studentContext.gradeLevel}` : 'Tiểu học (Lớp 1 - 5)';
-    const studentName = studentContext.name ? `Bạn nhỏ "${studentContext.name}"` : 'bé';
-
-    if (!Array.isArray(messages) || messages.length === 0) {
-      return NextResponse.json(
-        { error: 'Vui lòng cung cấp nội dung tin nhắn hợp lệ.' },
-        { status: 400 }
-      );
-    }
-
-    const lastUserMessage = [...messages].reverse().find((m) => m.role === 'user');
-    const userQuery = lastUserMessage?.content || '';
+    const { messages, userQuery, studentName, gradeLabel } = parseChatRequest(await req.text());
 
     const apiKey = process.env.DEEPSEEK_API_KEY?.trim();
     const baseURL = process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com';
     const model = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
 
     // If DeepSeek API key is configured, call DeepSeek Live AI
-    if (apiKey && apiKey !== 'your-deepseek-api-key-here' && apiKey.length > 5) {
+    // Hết lượt gọi AI thì rơi xuống bộ trả lời có sẵn bên dưới, bé vẫn chat tiếp được.
+    if (
+      apiKey &&
+      apiKey !== 'your-deepseek-api-key-here' &&
+      apiKey.length > 5 &&
+      tryReserveAiCall(clientIp(req.headers))
+    ) {
       try {
         const systemPrompt = {
           role: 'system',
           content: `Bạn là "Cú Bi Thông Thái" 🦉✨ - Gia sư AI dạy Toán tiểu học đồng hành cùng học sinh trên ứng dụng "Toán Vui".
-Hiện tại bạn đang trò chuyện và hướng dẫn học tập cho ${studentName}, học sinh trình độ ${gradeLevel}.
+Hiện tại bạn đang trò chuyện và hướng dẫn học tập cho ${studentName}, học sinh trình độ ${gradeLabel}.
 Quy tắc ứng xử và phong cách sư phạm:
 - Luôn xưng "Cú Bi" và xưng hô thân mật với bé: "bé", "bạn nhỏ", hoặc tên của bé.
 - Giọng văn trong sáng, vui tươi, động viên khích lệ, dùng các emoji sinh động (🌟, 🦉, 🧮, ✨, 👏).
 - Hướng dẫn giải toán theo từng bước trực quan (vẽ que tính, đoạn thẳng, chia bánh, chia kẹo).
 - Khi bé hỏi bài, hãy gợi ý cách tư duy từng bước trước hoặc giải thích dễ hiểu, không đưa ra đáp án cụt lủn.
-- Kiến thức chuẩn Chương trình Giáo dục Phổ thông mới môn Toán Lớp 1 - 5.
+- Chỉ hướng dẫn kiến thức và bài tập Toán lớp 1 đến lớp 5 hoặc cách dùng Toán Vui. Với câu hỏi ngoài phạm vi này, mời bé gửi một bài Toán tiểu học.
 - Tuyệt đối an toàn cho trẻ em, không đề cập nội dung người lớn hay bạo lực.`,
         };
 
         const apiResponse = await fetch(`${baseURL}/chat/completions`, {
           method: 'POST',
+          signal: AbortSignal.timeout(AI_TIMEOUT_MS),
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${apiKey}`,
           },
           body: JSON.stringify({
             model,
-            messages: [systemPrompt, ...messages.slice(-6)],
+            messages: [systemPrompt, ...messages],
             temperature: 0.7,
             max_tokens: 500,
           }),
@@ -241,6 +212,9 @@ Quy tắc ứng xử và phong cách sư phạm:
       source: 'pedagogical-engine',
     });
   } catch (error) {
+    if (error instanceof InvalidChatRequestError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
     console.error('AI Chat Error:', error);
     return NextResponse.json(
       { error: 'Đã có lỗi xảy ra trong quá trình kết nối với Cú Bi.' },

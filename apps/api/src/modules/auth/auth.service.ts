@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
   UnauthorizedException,
@@ -16,12 +17,16 @@ import { LoginStudentDto } from './dto/login-student.dto';
 import { GoogleAuthDto } from './dto/google-auth.dto';
 import { GuestLoginDto } from './dto/guest-login.dto';
 import { UpgradeGuestDto } from './dto/upgrade-guest.dto';
+import { StudentLoginLimiter } from './student-login-limiter';
 
 @Injectable()
 export class AuthService {
   private googleClient: OAuth2Client;
 
-  constructor(private readonly jwtService: JwtService) {
+  constructor(
+    private readonly jwtService: JwtService,
+    private readonly loginLimiter: StudentLoginLimiter,
+  ) {
     this.googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
   }
 
@@ -217,7 +222,7 @@ export class AuthService {
     };
   }
 
-  async loginStudent(dto: LoginStudentDto) {
+  async loginStudent(dto: LoginStudentDto, ip: string) {
     const identifier = dto.identifier.trim();
 
     const user = await prisma.user.findFirst({
@@ -230,6 +235,9 @@ export class AuthService {
       },
     });
 
+    // Đếm theo user id khi tìm thấy, để username và họ tên của cùng một bé dùng chung bộ đếm.
+    const attempt = this.loginLimiter.begin(user?.id ?? `unknown:${identifier.toLowerCase()}`, ip);
+
     if (!user || !user.pinHash) {
       throw new UnauthorizedException('Không tìm thấy tài khoản học sinh hoặc mã PIN chưa được thiết lập.');
     }
@@ -238,6 +246,7 @@ export class AuthService {
     if (!isMatch) {
       throw new UnauthorizedException('Mã PIN không đúng, bé hãy kiểm tra lại nhé!');
     }
+    attempt.succeeded();
 
     const accessToken = this.generateToken(user);
     return {
@@ -278,6 +287,11 @@ export class AuthService {
       throw new NotFoundException('Không tìm thấy tài khoản người dùng.');
     }
 
+    const notAGuest = 'Tài khoản này đã được lưu rồi, bạn không cần tạo mã PIN mới nhé.';
+    if (existing.role !== 'STUDENT' || existing.pinHash || existing.passwordHash || existing.googleId) {
+      throw new ForbiddenException(notAGuest);
+    }
+
     const salt = await bcrypt.genSalt(10);
     const pinHash = await bcrypt.hash(dto.pin, salt);
 
@@ -297,8 +311,9 @@ export class AuthService {
       username = `${namePart || 'kid'}_${randomSuffix}`;
     }
 
-    const updatedUser = await prisma.user.update({
-      where: { id: userId },
+    // Điều kiện guest nằm trong chính câu UPDATE để hai request đồng thời không cùng đặt được PIN.
+    const { count } = await prisma.user.updateMany({
+      where: { id: userId, role: 'STUDENT', pinHash: null, passwordHash: null, googleId: null },
       data: {
         fullName,
         username,
@@ -307,6 +322,10 @@ export class AuthService {
         gradeLevel,
       },
     });
+    if (count !== 1) {
+      throw new ForbiddenException(notAGuest);
+    }
+    const updatedUser = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
 
     const accessToken = this.generateToken({ ...updatedUser, isGuest: false });
     return {

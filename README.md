@@ -1,4 +1,4 @@
-# Phần Mềm Học Tập Môn Toán & Kỹ Năng Sống Cho Học Sinh Tiểu Học
+# Toán Vui – Học Toán tiểu học
 
 > Hệ thống học tập, khảo sát đánh giá năng lực đầu vào và kế hoạch học tập cá nhân hóa do AI lập ra cho học sinh tiểu học và giáo viên. Phát triển bằng **Next.js**, **NestJS**, **PostgreSQL** và **AI Gemini Flash**.
 
@@ -80,7 +80,7 @@ npm run db:push
 
 1. **Chọn vai trò ban đầu:** Giao diện chào đón bắt mắt, cho phép chọn `Học sinh` hoặc `Giáo viên`.
 2. **Khảo sát đầu vào & Xếp 3 cấp độ:**
-   - 4 câu hỏi trắc nghiệm mẫu (Toán & Kỹ năng sống) có nút **"Nghe câu hỏi"** (Text-to-Speech) cho học sinh lớp nhỏ.
+   - 4 câu hỏi trắc nghiệm Toán có nút **"Nghe câu hỏi"** (Text-to-Speech) cho học sinh lớp nhỏ.
    - Tự động chấm điểm và xếp 3 mức độ: **Cơ bản – Vận dụng – Vận dụng cao**.
    - Lưu trữ và hiển thị khu vực **Xem lại đáp án chi tiết** có giải thích.
 3. **Kế hoạch học tập AI:** Lộ trình 3 tuần chi tiết kèm bài học và minigame tương ứng theo cấp độ của bé.

@@ -25,14 +25,14 @@ const INITIAL_MESSAGES: Message[] = [
     id: 'intro-1',
     role: 'assistant',
     content:
-      'Xin chào! Mình là Cú Bi AI 🦉. Bé hoặc Ba Mẹ cần hỏi toán hay thông tin gì cứ nhắn cho mình nhé!',
+      'Xin chào! Mình là Cú Bi AI 🦉. Bé có bài Toán cần gợi ý cứ nhắn cho mình nhé!',
     time: 'Vừa xong',
   },
 ];
 
 const SUGGESTIONS = [
   { label: '25 + 38 = ?', prompt: '25 + 38 bằng mấy hả Cú Bi?' },
-  { label: 'Gặp người lạ cho kẹo', prompt: 'Khi gặp người lạ cho kẹo thì bé nên làm gì để an toàn?' },
+  { label: 'Chu vi hình chữ nhật', prompt: 'Làm thế nào để tính chu vi hình chữ nhật?' },
   { label: 'Nhận 50 Sao Vàng', prompt: 'Làm thế nào để bé nhận được 50 Sao Vàng đổi trang phục?' },
   { label: 'Mã PIN lớp học', prompt: 'Mã PIN lớp học của học sinh là gì và lấy ở đâu?' },
 ];
@@ -108,7 +108,7 @@ export const LandingAIChatbot: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: newMessages.map((m) => ({
+          messages: newMessages.slice(-6).map((m) => ({
             role: m.role,
             content: m.content,
           })),
@@ -353,6 +353,7 @@ export const LandingAIChatbot: React.FC = () => {
                     ref={inputRef}
                     type="text"
                     value={input}
+                    maxLength={1000}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Nhập câu hỏi..."
                     disabled={isLoading}

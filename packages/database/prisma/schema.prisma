@@ -187,7 +187,7 @@ model LibraryItem {
   authorId    String
   author      User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
   title       String
-  subject     String          // Toán, Tiếng Việt, Kỹ năng sống...
+  subject     String
   visibility  VisibilityState @default(PRIVATE) // Công khai hoặc Riêng tư do HS/GV chọn
   itemType    String          @default("EXERCISE")
   quizContent Json            // Câu hỏi tự tạo để ôn luyện

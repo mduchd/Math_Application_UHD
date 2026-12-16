@@ -23,6 +23,6 @@ test('only author can update an exercise', async () => {
   prisma.libraryItem.updateMany = async (args) => { where = args.where; return { count: 0 }; };
   try {
     await assert.rejects(new LibraryService().updateItem('exercise', 'other', valid()), { status: 404 });
-    assert.deepEqual(where, { id: 'exercise', authorId: 'other' });
+    assert.deepEqual(where, { id: 'exercise', authorId: 'other', subject: { in: ['Toán học', 'Toán'] } });
   } finally { prisma.libraryItem.updateMany = original; }
 });

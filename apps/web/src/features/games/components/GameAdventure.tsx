@@ -7,6 +7,7 @@ import { GateSelection } from './GateSelection';
 import { GateComplete } from './GateComplete';
 import { GatePlay } from './GatePlay';
 import { GameHistory } from './GameHistory';
+import { CloudBridgeGate } from './cloud-bridge/CloudBridgeGate';
 import { GamificationDashboard } from '@/features/gamification/components/GamificationDashboard';
 import { useGamification } from '@/features/gamification/hooks/useGamification';
 import { useEffect } from 'react';
@@ -53,8 +54,35 @@ export function GameAdventure() {
       </div>
     );
   const map = game.map;
-  const steps =
-    game.status === 'complete' ? 3 : game.questionIndex + (game.status === 'correct' ? 1 : 0);
+  const completion =
+    gate && game.status === 'complete' ? (
+      <GateComplete
+        gate={gate}
+        mistakes={game.mistakes}
+        award={game.latestAward}
+        onBack={game.backToGates}
+        onReplay={() => game.openGate(gate.id - 1)}
+      />
+    ) : null;
+
+  if (map.id === 'addition' && gate?.id === 1) {
+    return (
+      <CloudBridgeGate
+        gate={gate}
+        questionIndex={game.questionIndex}
+        solvedQuestions={game.solvedQuestions}
+        status={game.status}
+        showHint={game.showHint}
+        completion={completion}
+        onAnswer={game.answer}
+        onHint={() => game.setShowHint(!game.showHint)}
+        onNext={game.next}
+        onSave={() => void game.saveGate()}
+        onBack={game.backToGates}
+      />
+    );
+  }
+
   return (
     <div className="mx-auto max-w-4xl space-y-5 pb-6">
       <button onClick={game.backToMaps} className={secondary}>
@@ -68,7 +96,7 @@ export function GameAdventure() {
           {map.description}
         </p>
       </header>
-      <AdventureScene mapId={map.id} steps={gate ? steps : 0} />
+      <AdventureScene mapId={map.id} steps={gate ? game.solvedQuestions : 0} />
       {!gate ? (
         <>
           <GamificationDashboard
@@ -88,27 +116,21 @@ export function GameAdventure() {
           />
           <GameHistory map={map} history={game.history} />
         </>
-      ) : game.status === 'complete' ? (
-        <GateComplete
-          gate={gate}
-          mistakes={game.mistakes}
-          award={game.latestAward}
-          onBack={game.backToGates}
-          onReplay={() => game.openGate(game.gateIndex!)}
-        />
       ) : (
-        <GatePlay
-          map={map}
-          gate={gate}
-          questionIndex={game.questionIndex}
-          status={game.status}
-          showHint={game.showHint}
-          onAnswer={game.answer}
-          onHint={() => game.setShowHint(!game.showHint)}
-          onNext={game.next}
-          onSave={() => void game.saveGate()}
-          onBack={game.backToGates}
-        />
+        (completion ?? (
+          <GatePlay
+            map={map}
+            gate={gate}
+            questionIndex={game.questionIndex}
+            status={game.status}
+            showHint={game.showHint}
+            onAnswer={game.answer}
+            onHint={() => game.setShowHint(!game.showHint)}
+            onNext={game.next}
+            onSave={() => void game.saveGate()}
+            onBack={game.backToGates}
+          />
+        ))
       )}
     </div>
   );

@@ -77,7 +77,7 @@ export default function LogoPreviewPage() {
 
             <div className="mt-4 pt-4 border-t border-slate-100 text-center">
               <span className="text-xs font-extrabold text-slate-700">
-                ✨ Đặc trưng: Cú Bi đeo kính, Mũ cử nhân AI Star, Trái tim Kỹ năng sống &amp; Dấu toán học
+                ✨ Đặc trưng: Cú Bi đeo kính, Mũ cử nhân AI Star, trái tim &amp; dấu Toán học
               </span>
             </div>
           </div>

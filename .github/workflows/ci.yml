@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cài dependencies
+        run: npm ci
+
+      - name: Sinh Prisma client
+        run: npm run db:generate
+
+      # Web, API và test đều import bản đã build của package này.
+      - name: Build shared types
+        run: npm run build --workspace=packages/types
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build API
+        run: npm run build --workspace=apps/api
+
+      # Test của API chạy trên apps/api/dist, nên phải sau bước build.
+      - name: Test
+        run: npm test
+
+      - name: Build web
+        run: npm run build --workspace=apps/web

@@ -1,7 +1,7 @@
 {
   "name": "Toán Vui - Nền Tảng Học Toán Tiểu Học Thông Minh",
   "short_name": "Toán Vui",
-  "description": "Ứng dụng học Toán và rèn luyện Kỹ năng sống chuẩn chương trình GDPT Tiểu học tích hợp AI",
+  "description": "Ứng dụng học Toán tiểu học từ lớp 1 đến lớp 5 cùng Cú Bi",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#b8ddf2",

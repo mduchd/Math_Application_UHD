@@ -1,4 +1,5 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
+import { MATH_LIBRARY_SUBJECTS } from '@kid-elearning/types';
 import { ArrayMaxSize, ArrayMinSize, IsArray, IsDefined, IsIn, IsInt, IsString, Matches, Max, MaxLength, Min, ValidateNested } from 'class-validator';
 
 export class LibraryQuestionDto {
@@ -26,7 +27,8 @@ export class SaveLibraryItemDto {
   @IsString() @Matches(/\S/) @MaxLength(150)
   title: string;
 
-  @IsString() @Matches(/\S/) @MaxLength(100)
+  @Transform(({ value }: { value: unknown }) => typeof value === 'string' ? value.trim() : value)
+  @IsIn(MATH_LIBRARY_SUBJECTS, { message: 'Thư viện chỉ hỗ trợ bài tập Toán.' })
   subject: string;
 
   @IsIn(['PUBLIC', 'PRIVATE'])

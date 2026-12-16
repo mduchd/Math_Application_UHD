@@ -1,9 +1,9 @@
 import { GameGate, GameMap } from '@kid-elearning/types';
+import type { GameGateStatus } from '../types';
 import { Challenge } from './Challenge';
 
-type Status = 'waiting' | 'wrong' | 'correct' | 'saving' | 'save-error' | 'complete';
 interface Props {
-  map: GameMap; gate: GameGate; questionIndex: number; status: Status; showHint: boolean;
+  map: GameMap; gate: GameGate; questionIndex: number; status: GameGateStatus; showHint: boolean;
   onAnswer: (value: string) => void; onHint: () => void; onNext: () => void; onSave: () => void; onBack: () => void;
 }
 const secondary = 'min-h-11 rounded-xl border-2 border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 hover:bg-slate-50';

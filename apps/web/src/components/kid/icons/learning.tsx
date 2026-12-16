@@ -44,13 +44,6 @@ export const KidLessonIcon = (props: KidIconProps) => (
   </IconBase>
 );
 
-export const KidLifeSkillsIcon = (props: KidIconProps) => (
-  <IconBase {...props}>
-    <path d="M12 20.2S5 16.4 5 10.7c0-2.4 1.7-4.1 4-4.1 1.3 0 2.4.6 3 1.7.6-1.1 1.7-1.7 3-1.7 2.3 0 4 1.7 4 4.1 0 5.7-7 9.5-7 9.5Z" fill={KID_ICON_GOLD} />
-    <path d="M8.4 12.6 10.5 14l4.8-4.8" />
-  </IconBase>
-);
-
 export const KidAnalyticsIcon = (props: KidIconProps) => (
   <IconBase {...props}>
     <path d="M4.3 20V10.8h3V20M10.3 20V4.5h3V20M16.3 20v-7.1h3V20" fill={KID_ICON_GOLD} />

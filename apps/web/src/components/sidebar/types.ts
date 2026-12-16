@@ -24,6 +24,7 @@ export interface CurvedSidebarProps {
   brandTitle?: string;
   brandSubtitle?: string;
   showMascot?: boolean;
+  showAccountAction?: boolean;
   role?: 'student' | 'teacher';
   onLogout?: () => void;
   className?: string;

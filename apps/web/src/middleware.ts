@@ -17,8 +17,7 @@ export function middleware(request: NextRequest) {
     pathname.startsWith('/plan') ||
     pathname.startsWith('/games') ||
     pathname.startsWith('/lessons') ||
-    pathname.startsWith('/library') ||
-    pathname.startsWith('/life-skills');
+    pathname.startsWith('/library');
 
   const isAuthRoute =
     pathname.startsWith('/login') ||
@@ -65,7 +64,6 @@ export const config = {
     '/games/:path*',
     '/lessons/:path*',
     '/library/:path*',
-    '/life-skills/:path*',
     '/login',
     '/register',
   ],

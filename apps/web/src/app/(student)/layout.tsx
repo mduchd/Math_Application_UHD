@@ -1,14 +1,13 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   KidAssessmentIcon,
   KidClassroomIcon,
   KidGamesIcon,
   KidLearnIcon,
   KidLessonIcon,
-  KidLifeSkillsIcon,
   KidPlanIcon,
 } from '@/components/kid/icons';
 import { useAppStore } from '@/stores/useAppStore';
@@ -57,15 +56,9 @@ const studentNavItems: SidebarNavItem[] = [
     icon: KidGamesIcon,
     badge: { text: 'HOT 🔥', variant: 'rose' },
   },
-  {
-    href: '/life-skills',
-    label: 'Kỹ năng sống',
-    icon: KidLifeSkillsIcon,
-  },
 ];
 
 export default function StudentLayout({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
   const pathname = usePathname();
   const currentUser = useAppStore((state) => state.currentUser);
   const currentUserId = currentUser?.id;
@@ -93,12 +86,12 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
   const handleLogout = () => {
     sound.playPop();
     logout();
-    router.push('/login?role=student');
+    window.location.replace('/login?role=student');
   };
 
   if (
     currentUser?.role === 'TEACHER' &&
-    ['/library', '/lessons', '/games', '/life-skills'].includes(pathname)
+    ['/library', '/lessons', '/games'].includes(pathname)
   ) {
     return <TeacherLayout>{children}</TeacherLayout>;
   }
@@ -118,7 +111,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
         brandTitle="Toán Vui"
         brandSubtitle="Toán Tiểu Học Lớp 1 - 5"
         showMascot={true}
-        onLogout={currentUser ? handleLogout : undefined}
+        showAccountAction={false}
         className="hidden md:flex sticky top-3 my-3 ml-3 h-[calc(100vh-1.5rem)]"
       />
 

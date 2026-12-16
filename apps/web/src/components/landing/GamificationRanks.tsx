@@ -26,7 +26,7 @@ export const GamificationRanks: React.FC = () => {
       levelTag: 'Cấp 2',
       starsRequired: '101 - 300 sao',
       badgeColor: 'border-sky-300 bg-sky-50 text-sky-900',
-      description: 'Thành thạo các phép tính nhanh và phản xạ kỹ năng an toàn xuất sắc.',
+      description: 'Tính nhẩm nhanh và giải các bài Toán chính xác.',
       unlockedItem: 'Kính Tri Thức & Kính Lúp',
     },
     {

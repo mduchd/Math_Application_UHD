@@ -164,7 +164,7 @@ export const StudentAIAssistant: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: newMessages.map((m) => ({
+          messages: newMessages.slice(-6).map((m) => ({
             role: m.role,
             content: m.content,
           })),
@@ -437,6 +437,7 @@ export const StudentAIAssistant: React.FC = () => {
                 ref={inputRef}
                 type="text"
                 value={input}
+                maxLength={1000}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Nhập bài toán hoặc câu hỏi cho Cú Bi..."
                 className="flex-1 bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 focus:border-amber-400 focus:bg-white dark:focus:bg-slate-800 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-white placeholder:text-slate-400 outline-none transition-all"

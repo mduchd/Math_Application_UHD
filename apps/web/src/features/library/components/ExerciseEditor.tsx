@@ -1,7 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
-import { CreateLibraryItemDto, LibraryItem, LibraryQuestion, VisibilityState } from '@kid-elearning/types';
+import { MATH_LIBRARY_SUBJECT, type CreateLibraryItemDto, type LibraryItem, type LibraryQuestion, type VisibilityState } from '@kid-elearning/types';
 import { getQuestions } from '../utils/questions';
 
 const field = 'w-full rounded-xl border-2 border-slate-300 bg-white px-3 py-3 text-sm font-semibold text-slate-900 focus:border-amber-500 focus:outline-none';
@@ -12,7 +12,6 @@ export function ExerciseEditor({ item, saving, onSave, onCancel }: {
   item?: LibraryItem; saving: boolean; onSave: (dto: CreateLibraryItemDto) => Promise<void>; onCancel: () => void;
 }) {
   const [title, setTitle] = useState(item?.title ?? '');
-  const [subject, setSubject] = useState(item?.subject ?? 'Toán học');
   const [visibility, setVisibility] = useState<VisibilityState>(item?.visibility ?? 'PRIVATE');
   const [questions, setQuestions] = useState<LibraryQuestion[]>(() => item && getQuestions(item).length ? getQuestions(item) : [emptyQuestion()]);
   const [error, setError] = useState('');
@@ -26,7 +25,7 @@ export function ExerciseEditor({ item, saving, onSave, onCancel }: {
     }
     setError('');
     try {
-      await onSave({ title: title.trim(), subject, visibility, itemType: 'EXERCISE', content: {
+      await onSave({ title: title.trim(), subject: MATH_LIBRARY_SUBJECT, visibility, itemType: 'EXERCISE', content: {
         questions: questions.map((q) => ({ ...q, prompt: q.prompt.trim(), options: q.options.map((o) => o.trim()), explanation: q.explanation.trim() })),
       } });
     } catch (caught) { setError(caught instanceof Error ? caught.message : 'Chưa lưu được bài tập. Bạn hãy thử lại nhé.'); }
@@ -37,11 +36,6 @@ export function ExerciseEditor({ item, saving, onSave, onCancel }: {
       <h2 className="text-xl font-black text-slate-900">{item ? 'Chỉnh sửa bài tập' : 'Tạo bài tập'}</h2>
       {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-900">{error}</p>}
       <label className="block space-y-1 text-sm font-extrabold text-slate-900">Tên bài tập<input className={field} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={150} required /></label>
-      <label className="block space-y-1 text-sm font-extrabold text-slate-900">Môn học
-        <select className={field} value={subject} onChange={(e) => setSubject(e.target.value)}>
-          <option>Toán học</option><option>Tiếng Việt</option><option>Kỹ năng sống</option><option>Tiếng Anh</option>
-        </select>
-      </label>
       <label className="block space-y-1 text-sm font-extrabold text-slate-900">Quyền chia sẻ
         <select className={field} value={visibility} onChange={(e) => setVisibility(e.target.value as VisibilityState)}><option value="PRIVATE">Riêng tư</option><option value="PUBLIC">Công khai</option></select>
       </label>

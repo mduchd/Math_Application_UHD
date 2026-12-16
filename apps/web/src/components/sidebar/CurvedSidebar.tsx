@@ -17,6 +17,7 @@ export const CurvedSidebar: React.FC<CurvedSidebarProps> = ({
   brandTitle = 'Toán Vui',
   brandSubtitle = 'Toán Tiểu Học Lớp 1 - 5',
   showMascot = true,
+  showAccountAction = true,
   role = 'student',
   onLogout,
   className = '',
@@ -89,10 +90,10 @@ export const CurvedSidebar: React.FC<CurvedSidebarProps> = ({
 
       {/* 3. Footer Section (Theme & Quick Action - bo tròn góc dưới theo thân capsule) */}
       <div className="pt-2 pb-4 border-t border-amber-500/30 dark:border-amber-800/30 flex flex-col gap-2 shrink-0">
-        <div className={`flex items-center px-3 ${isCollapsed ? 'justify-center flex-col gap-2' : 'justify-between gap-2'}`}>
+        <div className={`flex items-center px-3 ${isCollapsed ? 'justify-center flex-col gap-2' : showAccountAction ? 'justify-between gap-2' : 'justify-center'}`}>
           <ThemeToggle variant={isCollapsed ? 'icon' : 'pill'} />
 
-          {onLogout ? (
+          {showAccountAction && (onLogout ? (
             <button
               onClick={handleLogout}
               type="button"
@@ -110,7 +111,7 @@ export const CurvedSidebar: React.FC<CurvedSidebarProps> = ({
             >
               <KidLoginIcon className="w-4 h-4" />
             </Link>
-          )}
+          ))}
         </div>
       </div>
     </aside>

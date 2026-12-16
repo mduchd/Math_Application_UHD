@@ -6,12 +6,14 @@ interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   isPassword?: boolean;
+  passwordLabel?: string;
 }
 
 export const InputField: React.FC<InputFieldProps> = ({
   label,
   error,
   isPassword = false,
+  passwordLabel = 'mật khẩu',
   type = 'text',
   className = '',
   id: providedId,
@@ -25,7 +27,7 @@ export const InputField: React.FC<InputFieldProps> = ({
   return (
     <div className="space-y-1.5 w-full">
       {label && (
-        <label htmlFor={inputId} className="block text-sm font-black text-slate-800">
+        <label htmlFor={inputId} className="block text-sm font-black text-slate-800 dark:text-slate-100">
           {label}
         </label>
       )}
@@ -46,9 +48,8 @@ export const InputField: React.FC<InputFieldProps> = ({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-2 flex size-11 items-center justify-center rounded-xl text-sm font-extrabold text-slate-700 transition-colors hover:bg-slate-200 hover:text-slate-900"
-            title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-            aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+            className="absolute right-2 flex size-11 items-center justify-center rounded-xl text-sm font-extrabold text-slate-800 hover:bg-slate-200 motion-safe:transition-colors dark:text-slate-100 dark:hover:bg-slate-700"
+            aria-label={`${showPassword ? 'Ẩn' : 'Hiện'} ${passwordLabel}`}
           >
             {showPassword ? 'Ẩn' : 'Hiện'}
           </button>

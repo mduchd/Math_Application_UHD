@@ -3,6 +3,9 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   transpilePackages: ['@kid-elearning/types'],
   reactStrictMode: true,
+  async redirects() {
+    return [{ source: '/life-skills/:path*', destination: '/', permanent: false }];
+  },
   webpack: (config, { dev }) => {
     if (dev) {
       // Polling keeps Fast Refresh reliable when Windows file-change events are delayed.

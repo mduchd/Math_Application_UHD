@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { DIAGNOSTIC_QUESTIONS } from '@kid-elearning/types';
 import Link from 'next/link';
 import { m } from 'framer-motion';
 import { Target, Calendar, CheckCircle2, BookOpen, Gamepad2, ArrowRight } from 'lucide-react';
@@ -14,7 +15,11 @@ import { cardMotion, gentleSpring, listItemVariants, staggerContainerVariants } 
 
 export default function AIPlanPage() {
   const { history, loading, error, reload } = useAssessmentHistory();
-  const latest = history.find((item) => item.learningPlan);
+  const latest = history.find((item) =>
+    item.learningPlan && DIAGNOSTIC_QUESTIONS.every(({ id }) =>
+      item.review.some((answer) => answer.questionId === id),
+    ),
+  );
   const currentPlan = latest?.learningPlan;
 
   if (loading) return <p className="p-6 text-base font-bold text-slate-800" role="status">Đang tải kế hoạch của bạn...</p>;
@@ -27,7 +32,7 @@ export default function AIPlanPage() {
   if (!currentPlan || !latest) return (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
       <h1 className="text-2xl font-black text-slate-900 dark:text-white">Kế hoạch học tập của bạn</h1>
-      <p className="text-base font-semibold text-slate-800 dark:text-slate-100">Bạn chưa có kế hoạch. Hãy làm khảo sát để bắt đầu nhé!</p>
+      <p className="text-base font-semibold text-slate-800 dark:text-slate-100">Hãy làm khảo sát Toán để Cú Bi chuẩn bị kế hoạch cho bạn nhé!</p>
       <Link href="/assessment" className="inline-flex min-h-11 items-center rounded-xl bg-amber-400 px-5 font-extrabold text-amber-950">Làm khảo sát</Link>
       <AssessmentHistory history={history} />
     </div>
@@ -65,8 +70,8 @@ export default function AIPlanPage() {
           <h1 className="font-display text-2xl md:text-3xl font-black text-slate-800 dark:text-white">
             Bí Kíp Học Tập Cá Nhân Hóa Của Bé
           </h1>
-          <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base font-semibold leading-relaxed">
-            Dựa trên kết quả khảo sát, bạn Cú Bi đã vẽ ra một chuyến hải trình 3 tuần để cùng bé khám phá các hòn đảo Toán học và Kỹ năng sống!
+          <p className="text-slate-800 dark:text-slate-300 text-sm md:text-base font-semibold leading-relaxed">
+            Từ kết quả khảo sát, Cú Bi đã chuẩn bị 3 tuần luyện Toán với bài học và trò chơi vừa sức.
           </p>
 
           <div className="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-3">

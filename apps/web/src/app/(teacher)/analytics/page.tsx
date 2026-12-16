@@ -14,7 +14,7 @@ export default function AnalyticsPage() {
     totalClasses: number;
     totalStudents: number;
     totalSubmissions: number;
-    avgScore: number;
+    avgScore: number | null;
     completionRate: number;
     levels: Array<{ name: string; count: number; percent: string; color: string }>;
     recentSubmissions: Array<any>;
@@ -31,7 +31,7 @@ export default function AnalyticsPage() {
         totalClasses: 0,
         totalStudents: 0,
         totalSubmissions: 0,
-        avgScore: 0,
+        avgScore: null,
         completionRate: 0,
         levels: [
           { name: 'Cần cố gắng (Dưới 50đ)', count: 0, percent: '0%', color: 'bg-rose-400' },
@@ -74,7 +74,7 @@ export default function AnalyticsPage() {
     },
     {
       label: 'Điểm khảo sát TB',
-      value: data?.avgScore ? `${data.avgScore}/100` : '--',
+      value: data?.avgScore != null ? `${data.avgScore}/100` : '--',
       change: 'Theo thang điểm 100',
       icon: TrendingUp,
       color: 'text-emerald-600 bg-emerald-50',

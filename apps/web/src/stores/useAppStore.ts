@@ -23,7 +23,7 @@ export const useAppStore = create<AppState>((set) => ({
   currentUser: null,
   currentSubmission: null,
   currentPlan: null,
-  stars: 120,
+  stars: 0,
   isHydrated: false,
 
   hydrate: () => {
@@ -38,7 +38,7 @@ export const useAppStore = create<AppState>((set) => ({
         currentUser: storedUser,
         currentSubmission: rawSub ? JSON.parse(rawSub) : null,
         currentPlan: rawPlan ? JSON.parse(rawPlan) : null,
-        stars: rawStars ? parseInt(rawStars, 10) : 120,
+        stars: rawStars ? parseInt(rawStars, 10) || 0 : 0,
         isHydrated: true,
       });
     } catch {
@@ -50,7 +50,7 @@ export const useAppStore = create<AppState>((set) => ({
     set((state) =>
       state.currentUser?.id === user?.id
         ? { currentUser: user }
-        : { currentUser: user, currentSubmission: null, currentPlan: null },
+        : { currentUser: user, currentSubmission: null, currentPlan: null, stars: 0 },
     );
     if (typeof window !== 'undefined') {
       if (user) {
@@ -94,6 +94,6 @@ export const useAppStore = create<AppState>((set) => ({
 
   logout: () => {
     clearStoredAuth();
-    set({ currentUser: null, currentSubmission: null, currentPlan: null });
+    set({ currentUser: null, currentSubmission: null, currentPlan: null, stars: 0 });
   },
 }));

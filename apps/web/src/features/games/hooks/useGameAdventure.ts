@@ -11,6 +11,7 @@ import {
 } from '@kid-elearning/types';
 import { completeGameGate, getGameHistory, getGameProgress } from '@/lib/api';
 import { useAppStore } from '@/stores/useAppStore';
+import type { GameGateStatus } from '../types';
 
 export function useGameAdventure() {
   const [progress, setProgress] = useState<GameProgress[]>([]);
@@ -21,9 +22,7 @@ export function useGameAdventure() {
   const [gateIndex, setGateIndex] = useState<number | null>(null);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
-  const [status, setStatus] = useState<
-    'waiting' | 'wrong' | 'correct' | 'saving' | 'save-error' | 'complete'
-  >('waiting');
+  const [status, setStatus] = useState<GameGateStatus>('waiting');
   const [showHint, setShowHint] = useState(false);
   const [mistakes, setMistakes] = useState<number[]>([]);
   const [attemptId, setAttemptId] = useState('');
@@ -137,6 +136,7 @@ export function useGameAdventure() {
     gate,
     gateIndex,
     questionIndex,
+    solvedQuestions: answers.length,
     status,
     showHint,
     setShowHint,

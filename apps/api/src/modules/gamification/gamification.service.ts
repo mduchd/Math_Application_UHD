@@ -145,15 +145,28 @@ export class GamificationService {
           `Bạn cần thêm ${reward.cost - profile.stars} sao để nhận phần thưởng này.`,
         );
       }
-      const updated = await tx.gamificationProfile.update({
-        where: { userId },
+      // Hai lần kiểm tra ở trên chỉ để báo lỗi dễ hiểu. Điều kiện thật nằm trong câu ghi,
+      // vì một request khác có thể vừa tiêu sao hoặc vừa nhận chính phần thưởng này.
+      const spent = await tx.gamificationProfile.updateMany({
+        where: { id: profile.id, stars: { gte: reward.cost } },
         data: { stars: { decrement: reward.cost } },
+      });
+      if (spent.count !== 1) {
+        throw new BadRequestException('Bạn chưa đủ sao để nhận phần thưởng này.');
+      }
+      const claimed = await tx.userReward.createMany({
+        data: [{ profileId: profile.id, rewardId: reward.id }],
+        skipDuplicates: true,
+      });
+      if (claimed.count !== 1) {
+        // Ném lỗi trong transaction nên số sao vừa trừ cũng được hoàn lại.
+        throw new BadRequestException('Bạn đã nhận phần thưởng này rồi.');
+      }
+      const updated = await tx.gamificationProfile.findUniqueOrThrow({
+        where: { id: profile.id },
         include: { badges: true, rewards: true },
       });
-      const claimed = await tx.userReward.create({
-        data: { profileId: profile.id, rewardId: reward.id },
-      });
-      return this.toSummary({ ...updated, rewards: [...updated.rewards, claimed] });
+      return this.toSummary(updated);
     });
   }
 

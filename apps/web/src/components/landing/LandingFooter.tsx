@@ -5,8 +5,8 @@ import { AppLogo } from '@/components/kid/AppLogo';
 
 const studentLinks = [
   { href: '/assessment', label: 'Bài khảo sát khởi động' },
-  { href: '/login?role=student', label: 'Nhập mã PIN vào lớp' },
-  { href: '/games', label: 'Trò chơi Toán và kỹ năng' },
+  { href: '/login?role=student', label: 'Đăng nhập học sinh' },
+  { href: '/games', label: 'Trò chơi Toán học' },
   { href: '/library', label: 'Thư viện bài học' },
 ];
 
@@ -14,7 +14,7 @@ const educatorLinks = [
   { href: '/classes', label: 'Quản lý lớp học và cấp mã PIN' },
   { href: '/analytics', label: 'Báo cáo tiến độ học tập' },
   { href: '/register?role=teacher', label: 'Đăng ký tài khoản giáo viên' },
-  { href: '/login', label: 'Đăng nhập cổng sư phạm' },
+  { href: '/login?role=teacher', label: 'Đăng nhập giáo viên' },
 ];
 
 const companyLinks = [
@@ -67,7 +67,7 @@ export const LandingFooter: React.FC = () => {
               <span className="font-display text-xl font-black tracking-tight text-white">Toán Vui</span>
             </Link>
             <p className="mt-5 text-sm font-semibold leading-relaxed text-slate-200">
-              Nền tảng học Toán và kỹ năng sống cho học sinh tiểu học Việt Nam.
+              Nền tảng học Toán cho học sinh tiểu học Việt Nam.
             </p>
             <div className="mt-5 flex items-start gap-2 text-sm font-bold leading-relaxed text-slate-200">
               <ShieldCheck className="mt-0.5 size-5 shrink-0 text-emerald-300" strokeWidth={2} aria-hidden="true" />

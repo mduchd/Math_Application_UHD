@@ -4,17 +4,43 @@ services:
     runtime: node
     region: singapore
     plan: free
-    buildCommand: npm ci && npm run build:api
-    preDeployCommand: npm run migrate:deploy --workspace=packages/database
+    # Gói free không hỗ trợ preDeployCommand, nên migration chạy ở cuối bước build.
+    # Migration lỗi thì deploy dừng và bản đang chạy được giữ nguyên.
+    # Migration cần kết nối trực tiếp; nếu không khai báo DATABASE_URL_UNPOOLED thì dùng DATABASE_URL.
+    buildCommand: >-
+      npm ci && npm run build:api &&
+      DATABASE_URL="${DATABASE_URL_UNPOOLED:-$DATABASE_URL}"
+      npm run migrate:deploy --workspace=packages/database
     startCommand: npm run start:prod --workspace=apps/api
     healthCheckPath: /api/health
     autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
         value: 22
+      # Biến `sync: false` chỉ được hỏi khi tạo Blueprint lần đầu.
+      # Service đã tồn tại thì phải thêm bằng tay trong Render Dashboard.
       - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
         sync: false
       - key: JWT_SECRET
         generateValue: true
-      - key: GEMINI_API_KEY
+      # Địa chỉ web, dùng để tạo link mời vào lớp. Ví dụ: https://toanvui.vercel.app
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: DEEPSEEK_MODEL
+        value: deepseek-chat
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_ENDPOINT_URL_S3
+        sync: false
+      - key: AWS_REGION
         sync: false
