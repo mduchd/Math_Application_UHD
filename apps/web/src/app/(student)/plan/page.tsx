@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { DIAGNOSTIC_QUESTIONS } from '@kid-elearning/types';
+import { isCompleteDiagnostic } from '@kid-elearning/types';
 import Link from 'next/link';
 import { m } from 'framer-motion';
 import { Target, Calendar, CheckCircle2, BookOpen, Gamepad2, ArrowRight } from 'lucide-react';
@@ -15,11 +15,7 @@ import { cardMotion, gentleSpring, listItemVariants, staggerContainerVariants } 
 
 export default function AIPlanPage() {
   const { history, loading, error, reload } = useAssessmentHistory();
-  const latest = history.find((item) =>
-    item.learningPlan && DIAGNOSTIC_QUESTIONS.every(({ id }) =>
-      item.review.some((answer) => answer.questionId === id),
-    ),
-  );
+  const latest = history.find((item) => item.learningPlan && isCompleteDiagnostic(item.review));
   const currentPlan = latest?.learningPlan;
 
   if (loading) return <p className="p-6 text-base font-bold text-slate-800" role="status">Đang tải kế hoạch của bạn...</p>;

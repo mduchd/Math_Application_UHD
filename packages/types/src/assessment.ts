@@ -1,5 +1,7 @@
 export type ProficiencyLevel = 'BASIC' | 'APPLIED' | 'ADVANCED';
 
+export type DiagnosticTopic = 'NUMBERS' | 'OPERATIONS' | 'FRACTIONS' | 'GEOMETRY' | 'WORD_PROBLEMS';
+
 export interface QuizOption {
   id: string;
   text: string;
@@ -15,6 +17,7 @@ export interface AssessmentQuestion {
   correctOptionId: string;
   explanation: string;
   difficulty: ProficiencyLevel;
+  topic?: DiagnosticTopic;
 }
 
 export interface StudentAnswer {
@@ -59,6 +62,7 @@ export interface AILearningPlan {
 
 export interface AssessmentReview {
   questionId: string;
+  topic?: DiagnosticTopic;
   questionText: string;
   selectedOptionId?: string;
   selectedOptionText?: string;

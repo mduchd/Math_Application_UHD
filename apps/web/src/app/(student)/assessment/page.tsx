@@ -1,7 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { DIAGNOSTIC_QUESTIONS } from '@kid-elearning/types';
+import { diagnosticTestForGrade, getDiagnosticTest, summarizeTopics } from '@kid-elearning/types';
+import { useAppStore } from '@/stores/useAppStore';
+import { MathText } from '@/features/assessment/components/MathText';
+import { TopicResults } from '@/features/assessment/components/TopicResults';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { Sparkles, CheckCircle2, XCircle, ArrowRight, RotateCcw, BrainCircuit, Star, Volume2 } from 'lucide-react';
@@ -14,16 +17,30 @@ import { sound } from '@/lib/sound';
 import { gentleSpring, listItemVariants, staggerContainerVariants } from '@/lib/motion';
 import { useSubmitAssessment } from '@/features/assessment/hooks/useSubmitAssessment';
 
-const questions = DIAGNOSTIC_QUESTIONS.map((question) => ({
-  ...question,
-  options: question.options.map((option, index) => ({
-    ...option,
-    letter: String.fromCharCode(65 + index),
-  })),
-}));
-
 export default function AssessmentPage() {
+  // Đề phụ thuộc vào lớp của bé, nên chờ đọc xong hồ sơ đã lưu rồi mới dựng bài.
+  const isHydrated = useAppStore((state) => state.isHydrated);
+  if (!isHydrated) return <div className="min-h-[60vh]" aria-busy="true" />;
+  return <AssessmentSession />;
+}
+
+function AssessmentSession() {
   const router = useRouter();
+  // Chốt đề một lần: tạo hồ sơ giữa chừng không được làm đổi câu hỏi bé đang làm.
+  const [testId] = useState(() => {
+    const user = useAppStore.getState().currentUser;
+    return diagnosticTestForGrade(user?.role === 'STUDENT' ? user.gradeLevel : undefined);
+  });
+  const questions = React.useMemo(
+    () => getDiagnosticTest(testId).map((question) => ({
+      ...question,
+      options: question.options.map((option, index) => ({
+        ...option,
+        letter: String.fromCharCode(65 + index),
+      })),
+    })),
+    [testId],
+  );
   const shouldReduceMotion = useReducedMotion();
   const [currentIdx, setCurrentIdx] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -48,7 +65,7 @@ export default function AssessmentPage() {
       setDirection(1);
       setCurrentIdx((prev) => prev + 1);
     }
-  }, [currentIdx]);
+  }, [currentIdx, questions.length]);
 
   const handlePrev = useCallback(() => {
     sound.playPop();
@@ -60,7 +77,7 @@ export default function AssessmentPage() {
 
   const handleSubmit = useCallback(async () => {
     if (saving) return;
-    const result = await save(selectedAnswers);
+    const result = await save(selectedAnswers, testId);
     if (result === 'error') return;
     setIsSubmitted(true);
     setShowRegisterModal(result === 'register');
@@ -77,7 +94,7 @@ export default function AssessmentPage() {
         console.warn('Không thể phát hiệu ứng chúc mừng', error);
       }
     }
-  }, [shouldReduceMotion, save, selectedAnswers, saving]);
+  }, [shouldReduceMotion, save, selectedAnswers, saving, testId]);
 
   // Hỗ trợ phím tắt A, B, C, D (hoặc 1, 2, 3, 4) và Enter/Arrow
   useEffect(() => {
@@ -146,6 +163,7 @@ export default function AssessmentPage() {
     currentQ.options,
     currentQ.id,
     currentIdx,
+    questions.length,
     selectedAnswers,
     handleSelectOption,
     handleNext,
@@ -179,7 +197,7 @@ export default function AssessmentPage() {
         <MascotOwl size="md" mood={isSubmitted ? 'celebrating' : 'thinking'} />
         <div className="text-center sm:text-left flex-1 space-y-1.5">
           <h1 className="font-display text-2xl md:text-3xl font-black text-slate-800 dark:text-white">
-            Khảo sát Toán tiểu học
+            {testId === 'grade4' ? 'Khảo sát Toán lớp 4' : 'Khảo sát Toán tiểu học'}
           </h1>
           <p className="text-slate-700 dark:text-slate-300 text-sm font-bold">
             Bé hãy tự tin chọn đáp án nhé! Cú Bi sẽ gợi ý kế hoạch học tập siêu vui phù hợp với bé.
@@ -220,7 +238,7 @@ export default function AssessmentPage() {
           {/* Câu hỏi to rõ ràng */}
           <div className="py-2">
             <h2 className="font-display text-xl md:text-2xl font-black text-slate-800 dark:text-white leading-snug">
-              {currentQ.questionText}
+              <MathText text={currentQ.questionText} />
             </h2>
           </div>
 
@@ -253,7 +271,7 @@ export default function AssessmentPage() {
                     >
                       {opt.letter}
                     </span>
-                    <span className="font-bold text-slate-800 dark:text-white text-sm md:text-base">{opt.text}</span>
+                    <span className="font-bold text-slate-800 dark:text-white text-sm md:text-base"><MathText text={opt.text} /></span>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -378,6 +396,14 @@ export default function AssessmentPage() {
             </div>
           </m.div>
 
+          <m.div variants={listItemVariants}>
+            <TopicResults
+              topics={summarizeTopics(
+                questions.map((q) => ({ topic: q.topic, isCorrect: selectedAnswers[q.id] === q.correctOptionId })),
+              )}
+            />
+          </m.div>
+
           {/* Khu vực xem lại chi tiết từng câu */}
           <m.div variants={listItemVariants} className="bg-white dark:bg-slate-900/90 rounded-4xl border-2 border-kid-border dark:border-slate-800 p-6 md:p-8 shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b-2 border-kid-border dark:border-slate-800 pb-4">
@@ -409,7 +435,7 @@ export default function AssessmentPage() {
                     <div className="flex items-start justify-between gap-3 mb-2">
                       <div className="font-bold text-slate-800 dark:text-white text-sm md:text-base">
                         <span className="text-slate-600 dark:text-slate-400 font-extrabold mr-2">Câu {qIndex + 1}:</span>
-                        {q.questionText}
+                        <MathText text={q.questionText} />
                       </div>
                       {isCorrect ? (
                         <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-black text-xs shrink-0 bg-emerald-100 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full border border-emerald-300 dark:border-emerald-800">
@@ -424,11 +450,11 @@ export default function AssessmentPage() {
 
                     <div className="text-xs md:text-sm text-slate-600 dark:text-slate-300 space-y-1 my-3 bg-white dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-100 dark:border-slate-700">
                       <div>
-                        Đáp án của bé: <strong className={isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}>{userOpt?.letter}. {userOpt?.text || 'Chưa chọn'}</strong>
+                        Đáp án của bé: <strong className={isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}>{userOpt?.letter}. <MathText text={userOpt?.text || 'Chưa chọn'} /></strong>
                       </div>
                       {!isCorrect && (
                         <div>
-                          Đáp án đúng là: <strong className="text-emerald-600 dark:text-emerald-400">{correctOpt?.letter}. {correctOpt?.text}</strong>
+                          Đáp án đúng là: <strong className="text-emerald-600 dark:text-emerald-400">{correctOpt?.letter}. <MathText text={correctOpt?.text ?? ''} /></strong>
                         </div>
                       )}
                     </div>
@@ -436,7 +462,7 @@ export default function AssessmentPage() {
                     <div className="text-xs text-slate-600 dark:text-slate-300 bg-amber-50/80 dark:bg-amber-950/40 p-3 rounded-2xl border border-amber-200 dark:border-amber-800/60 flex items-start gap-2">
                       <span className="text-base">💡</span>
                       <p className="leading-relaxed font-semibold">
-                        <strong className="text-amber-950 dark:text-amber-300">Lời giải của Cú Bi:</strong> {q.explanation}
+                        <strong className="text-amber-950 dark:text-amber-300">Lời giải của Cú Bi:</strong> <MathText text={q.explanation} />
                       </p>
                     </div>
                   </m.div>
@@ -470,6 +496,7 @@ export default function AssessmentPage() {
         level={level}
         submissionData={{
           answers: selectedAnswers,
+          testId,
         }}
         onClose={() => setShowRegisterModal(false)}
       />

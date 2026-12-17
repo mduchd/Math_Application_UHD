@@ -20,7 +20,7 @@ export const StudentTopHeader: React.FC<StudentTopHeaderProps> = ({
   stars,
   onLogout,
 }) => {
-  const gradeText = currentUser?.gradeLevel ? `Lớp ${currentUser.gradeLevel}` : 'Lớp 3';
+  const gradeText = currentUser?.gradeLevel ? `Lớp ${currentUser.gradeLevel}` : 'Lớp 4';
 
   const handleNavClick = () => {
     sound.playPop();

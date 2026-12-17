@@ -1,10 +1,12 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { prisma } from '../../database/prisma';
 import { Prisma } from '@prisma/client';
-import { ProficiencyLevel, AILearningPlan, WeeklyMilestone } from '@kid-elearning/types';
+import { summarizeTopics, type DiagnosticTopic, type ProficiencyLevel, type AILearningPlan, type WeeklyMilestone } from '@kid-elearning/types';
+import { createTopicPlan } from './topic-plan';
 
 export interface QuestionReviewDetail {
   questionId: string;
+  topic?: DiagnosticTopic;
   questionText: string;
   selectedOptionId?: string;
   correctOptionId: string;
@@ -50,7 +52,8 @@ export class AIPlannerService {
 
     // Nếu không gọi được DeepSeek hoặc chưa có KEY, dùng bộ quy tắc sư phạm tiểu học chuẩn xác
     if (!planData) {
-      planData = this.createDefaultPlan(level, score);
+      const topics = summarizeTopics(detailedReview ?? []);
+      planData = topics.length > 0 ? createTopicPlan(score, topics) : this.createDefaultPlan(level, score);
     }
 
     // Lưu vào cơ sở dữ liệu qua Prisma
@@ -152,10 +155,17 @@ YÊU CẦU BẮT BUỘC:
           .join('\n')
       : 'Không có dữ liệu chi tiết từng câu hỏi.';
 
+    const topics = summarizeTopics(detailedReview ?? []);
+    const topicSummary = topics.length > 0
+      ? `Kết quả theo mảng kiến thức (yếu nhất trước, hãy xếp các tuần theo thứ tự này):\n${topics
+          .map((item) => `- ${item.label}: đúng ${item.correct}/${item.total} câu`)
+          .join('\n')}\n`
+      : '';
+
     const userPrompt = `Học sinh: ${studentName} (Lớp ${grade}).
 Điểm đạt được: ${score}/100.
 Xếp loại năng lực: ${level === 'BASIC' ? 'Cơ bản' : level === 'APPLIED' ? 'Vận dụng' : 'Vận dụng cao'}.
-Chi tiết bài làm:
+${topicSummary}Chi tiết bài làm:
 ${reviewSummary}
 
 Hãy tạo kế hoạch học tập 3 tuần cá nhân hóa dạng JSON cho bé:`;

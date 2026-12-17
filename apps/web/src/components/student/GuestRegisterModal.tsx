@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { m } from 'framer-motion';
-import { useRouter } from 'next/navigation';
+import type { DiagnosticTestId } from '@kid-elearning/types';
 import { Sparkles, KeyRound, User, CheckCircle2, ArrowRight, Gamepad2 } from 'lucide-react';
 import { useAppStore } from '@/stores/useAppStore';
 import { registerStudent, loginAsGuest, submitAssessment } from '@/lib/api';
@@ -23,7 +23,7 @@ interface GuestRegisterModalProps {
   open: boolean;
   score: number;
   level: 'BASIC' | 'APPLIED' | 'ADVANCED';
-  submissionData: { answers: Record<string, string> };
+  submissionData: { answers: Record<string, string>; testId: DiagnosticTestId };
   onClose: () => void;
 }
 
@@ -34,7 +34,6 @@ export const GuestRegisterModal: React.FC<GuestRegisterModalProps> = ({
   submissionData,
   onClose,
 }) => {
-  const router = useRouter();
   const setUser = useAppStore((state) => state.setUser);
   const setSubmission = useAppStore((state) => state.setSubmission);
   const setPlan = useAppStore((state) => state.setPlan);
@@ -60,12 +59,12 @@ export const GuestRegisterModal: React.FC<GuestRegisterModalProps> = ({
       const authRes = await loginAsGuest({
         fullName: fullName.trim() || undefined,
         avatarMascot: mascotObj?.icon || '🦉',
-        gradeLevel: 3,
+        gradeLevel: submissionData.testId === 'grade4' ? 4 : 3,
       });
       const user = authRes.user;
 
       const answersMap: Record<string, string> = submissionData.answers || {};
-      const { gradeResult, learningPlan } = await submitAssessment(answersMap);
+      const { gradeResult, learningPlan } = await submitAssessment(answersMap, submissionData.testId);
 
       setUser(user);
       setSubmission({
@@ -81,7 +80,8 @@ export const GuestRegisterModal: React.FC<GuestRegisterModalProps> = ({
       });
       setPlan(learningPlan);
       sound.playSuccess();
-      router.push('/plan');
+      // Tải trang mới: router có thể đã cache lệnh chuyển hướng của /plan từ lúc bé chưa đăng nhập.
+      window.location.assign('/plan');
     } catch (caughtError) {
       setError(caughtError instanceof Error ? caughtError.message : 'Không thể khởi tạo chế độ khách.');
     } finally {
@@ -107,14 +107,14 @@ export const GuestRegisterModal: React.FC<GuestRegisterModalProps> = ({
         fullName: fullName.trim(),
         pin,
         avatarMascot: mascotObj?.icon || '🦉',
-        gradeLevel: 3,
+        gradeLevel: submissionData.testId === 'grade4' ? 4 : 3,
       });
       const user = authRes.user;
 
       // Prepare answers map
       const answersMap: Record<string, string> = submissionData.answers || {};
 
-      const { gradeResult, learningPlan } = await submitAssessment(answersMap);
+      const { gradeResult, learningPlan } = await submitAssessment(answersMap, submissionData.testId);
 
       setUser(user);
       setSubmission({
@@ -130,7 +130,8 @@ export const GuestRegisterModal: React.FC<GuestRegisterModalProps> = ({
       });
       setPlan(learningPlan);
       sound.playSuccess();
-      router.push('/plan');
+      // Tải trang mới: router có thể đã cache lệnh chuyển hướng của /plan từ lúc bé chưa đăng nhập.
+      window.location.assign('/plan');
     } catch (caughtError) {
       setError(caughtError instanceof Error ? caughtError.message : 'Không thể lưu bài làm.');
     } finally {

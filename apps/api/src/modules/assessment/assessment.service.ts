@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { prisma } from '../../database/prisma';
-import { DIAGNOSTIC_QUESTIONS, type ProficiencyLevel } from '@kid-elearning/types';
+import { getDiagnosticTest, type DiagnosticTestId, type ProficiencyLevel } from '@kid-elearning/types';
 
 @Injectable()
 export class AssessmentService {
@@ -27,15 +27,19 @@ export class AssessmentService {
   /**
    * Lấy bộ đề test mẫu đánh giá đầu vào cho học sinh tiểu học
    */
-  getDiagnosticQuestions() {
-    return DIAGNOSTIC_QUESTIONS;
+  getDiagnosticQuestions(testId: DiagnosticTestId = 'general') {
+    return getDiagnosticTest(testId);
   }
 
   /**
    * Chấm điểm bài làm và sinh kết quả chi tiết
    */
-  async gradeAssessment(submissionDto: { studentId: string; answers: Record<string, string> }) {
-    const questions = this.getDiagnosticQuestions();
+  async gradeAssessment(submissionDto: {
+    studentId: string;
+    answers: Record<string, string>;
+    testId?: DiagnosticTestId;
+  }) {
+    const questions = this.getDiagnosticQuestions(submissionDto.testId);
     const validAnswers = questions.every((question) =>
       question.options.some((option) => option.id === submissionDto.answers[question.id]),
     );
@@ -51,6 +55,7 @@ export class AssessmentService {
 
       return {
         questionId: q.id,
+        topic: q.topic,
         questionText: q.questionText,
         selectedOptionId,
         selectedOptionText: q.options.find((option) => option.id === selectedOptionId)?.text,

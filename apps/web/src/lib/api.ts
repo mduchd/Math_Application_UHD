@@ -22,6 +22,7 @@ import type {
   GameAttempt,
   GameCompletionResult,
   GamificationSummary,
+  DiagnosticTestId,
 } from '@kid-elearning/types';
 import Cookies from 'js-cookie';
 
@@ -245,12 +246,12 @@ export async function createGuestStudent(input: {
   });
 }
 
-export async function submitAssessment(answers: Record<string, string>) {
+export async function submitAssessment(answers: Record<string, string>, testId: DiagnosticTestId) {
   return request<{ gradeResult: AssessmentResult; learningPlan: AILearningPlan }>(
     '/assessment/submit',
     {
       method: 'POST',
-      body: JSON.stringify({ answers }),
+      body: JSON.stringify({ answers, testId }),
     },
   );
 }

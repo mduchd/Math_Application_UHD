@@ -35,7 +35,11 @@ export class AssessmentController {
     @CurrentUser('id') studentId: string,
     @Body() body: SubmitAssessmentDto,
   ) {
-    const gradeResult = await this.assessmentService.gradeAssessment({ studentId, answers: body.answers });
+    const gradeResult = await this.assessmentService.gradeAssessment({
+      studentId,
+      answers: body.answers,
+      testId: body.testId,
+    });
     const student = await this.assessmentService.getStudentInfo(studentId);
     const learningPlan = await this.aiPlannerService.generateLearningPlan(
       studentId,

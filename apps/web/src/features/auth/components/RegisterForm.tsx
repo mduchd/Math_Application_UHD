@@ -48,7 +48,7 @@ export function RegisterForm({ role, onRoleChange, redirectPath, alternateAction
         />
         <label className="block space-y-1.5 text-sm font-black">
           <span>{student ? 'Lớp đang học' : 'Lớp phụ trách chính'}</span>
-          <select name="gradeLevel" defaultValue="3" className="kid-input text-base">
+          <select name="gradeLevel" defaultValue="4" className="kid-input text-base">
             {[1, 2, 3, 4, 5].map((grade) => <option key={grade} value={grade}>Lớp {grade}</option>)}
           </select>
         </label>

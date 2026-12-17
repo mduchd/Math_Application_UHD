@@ -1,4 +1,5 @@
 import { AssessmentHistoryItem } from '@kid-elearning/types';
+import { MathText } from './MathText';
 
 export function AssessmentHistory({ history }: { history: AssessmentHistoryItem[] }) {
   if (!history.length) return null;
@@ -13,10 +14,10 @@ export function AssessmentHistory({ history }: { history: AssessmentHistoryItem[
           <ol className="mt-4 space-y-4">
             {item.review.map((answer) => (
               <li key={answer.questionId} className="space-y-1 text-sm font-semibold text-slate-800 dark:text-slate-100">
-                <p className="font-extrabold">{answer.questionText}</p>
-                <p>Bạn chọn: {answer.selectedOptionText ?? answer.selectedOptionId ?? 'Chưa chọn'}</p>
-                <p>Đáp án đúng: {answer.correctOptionText ?? answer.correctOptionId}</p>
-                <p>{answer.explanation}</p>
+                <p className="font-extrabold"><MathText text={answer.questionText} /></p>
+                <p>Bạn chọn: <MathText text={answer.selectedOptionText ?? answer.selectedOptionId ?? 'Chưa chọn'} /></p>
+                <p>Đáp án đúng: <MathText text={answer.correctOptionText ?? answer.correctOptionId} /></p>
+                <p><MathText text={answer.explanation} /></p>
               </li>
             ))}
           </ol>
